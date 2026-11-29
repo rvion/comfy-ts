@@ -2,6 +2,12 @@
 
 <!-- made from .shipkit/releases/ by sk bump: edit those files, never this one -->
 
+## 2.25.1 (2026-11-29): every LoRA picture shows in the panel
+
+### Panel
+
+- **LoRA pictures served as octet-stream show in the panel**: A LoRA whose picture LoRA Manager serves as `application/octet-stream` (a `.webp` on a Windows box) showed « no preview » in the LoRA picker: the panel kept only bytes labelled `image/*`. It now reads the image from its bytes, so every picture LoRA Manager has shows. A picture that failed while ComfyUI was down is tried again each time the picker opens, instead of staying blank until a page reload.
+
 ## 2.25.0 (2026-11-28)
 
 ### Package
