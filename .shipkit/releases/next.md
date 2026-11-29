@@ -1,5 +1,5 @@
 ---
-"LoRA pictures served as octet-stream show in the panel": commit 544bbb9, bug fix
+"LoRA pictures served as octet-stream show in the panel": commit 544bbb9, weight improvement
 ---
 ## Panel
 
