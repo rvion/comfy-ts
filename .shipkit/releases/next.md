@@ -1,6 +1,8 @@
 ---
 "LoRA pictures served as octet-stream show in the panel": commit 544bbb9, weight improvement
 ---
+# next (patch): every LoRA picture shows in the panel
+
 ## Panel
 
 ### LoRA pictures served as octet-stream show in the panel
