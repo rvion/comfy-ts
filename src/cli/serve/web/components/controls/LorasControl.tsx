@@ -193,6 +193,8 @@ export const LorasControl = observer(function LorasControl(p: {
       openFor(ix: number) {
          this.target = ix
          this.open = true
+         // a thumb that failed while the host was down tries again on the next open, not only on a reload
+         this.previewFailed.clear()
       },
       setOpen(open: boolean) {
          this.open = open

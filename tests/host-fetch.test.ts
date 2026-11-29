@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'pathe'
 import type { Server } from 'bun'
 import { ComfyHostAuthError } from 'src/host/ComfyHost.ts'
-import { fetchLoraList, loraPreviewMapFrom } from 'src/host/loraManagerApi.ts'
+import { fetchLoraList, fetchLoraPreviewBytes, loraPreviewMapFrom } from 'src/host/loraManagerApi.ts'
 import { ResilientWebSocketClient } from 'src/host/ResilientWebsocket.ts'
 import { bang } from 'src/utils/bang.ts'
 import { ComfyTS } from 'src/state.ts'
@@ -326,6 +326,41 @@ describe('cloud degrade — local-only surfaces stay loud but nonfatal', () => {
       const host = comfy.host({ id: 'lm-liar', url: `http://127.0.0.1:${srv.port}` })
       expect(await fetchLoraList(host)).toEqual({ status: 'ok', items: [] })
       expect(srv.seen.length).toBe(1)
+   })
+})
+
+describe('lora preview bytes', () => {
+   const webp = new Uint8Array([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50])
+   const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10])
+   const previews: Record<string, { body: Uint8Array<ArrayBuffer> | string; type: string }> = {
+      '/api/lm/previews?path=a.webp': { body: webp, type: 'application/octet-stream' },
+      '/api/lm/previews?path=b.jpeg': { body: jpeg, type: 'image/jpeg' },
+      '/api/lm/previews?path=c.mp4': { body: new Uint8Array([0, 0, 0, 0x20, 0x66, 0x74, 0x79, 0x70]), type: 'video/mp4' },
+      '/api/lm/previews?path=gone.png': { body: '<!doctype html><html lang="en">…', type: 'text/html' },
+      '/api/lm/previews?path=liar.png': { body: '<!doctype html><html lang="en">…', type: 'application/octet-stream' },
+   }
+   function previewHost(id: string): ReturnType<ComfyTS['host']> {
+      const srv = serve((req) => {
+         const url = new URL(req.url)
+         const p = previews[url.pathname + url.search]
+         return p == null ? undefined : new Response(p.body, { headers: { 'content-type': p.type } })
+      })
+      return freshComfy().host({ id, url: `http://127.0.0.1:${srv.port}` })
+   }
+
+   test('a webp served as application/octet-stream is a preview: its bytes say image', async () => {
+      // why we think it is actually a bug, and not just meaning spec should change: lora-manager on a Windows box serves every .webp preview as application/octet-stream (measured: 47 of 391 previews on the wm host), the bytes are a valid RIFF/WEBP image, and the panel showed « no preview » for each
+      const host = previewHost('lm-webp')
+      expect(await fetchLoraPreviewBytes(host, '/api/lm/previews?path=a.webp')).toEqual(webp)
+   })
+
+   test('an image/* preview still passes, html and video never do', async () => {
+      const host = previewHost('lm-kinds')
+      expect(await fetchLoraPreviewBytes(host, '/api/lm/previews?path=b.jpeg')).toEqual(jpeg)
+      expect(await fetchLoraPreviewBytes(host, '/api/lm/previews?path=c.mp4')).toBeNull()
+      expect(await fetchLoraPreviewBytes(host, '/api/lm/previews?path=gone.png')).toBeNull()
+      // octet-stream opens the door to the magic check, never past it
+      expect(await fetchLoraPreviewBytes(host, '/api/lm/previews?path=liar.png')).toBeNull()
    })
 })
 

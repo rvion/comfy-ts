@@ -318,11 +318,17 @@ export function looksLikeImage(bytes: Uint8Array): boolean {
    )
 }
 
+/** a gate before the body is read, the magic bytes decide after it. octet-stream passes: a
+ * Windows python mimetypes table lacks webp, so lora-manager there serves every .webp so */
+function previewContentTypeMayBeImage(ct: string): boolean {
+   return ct === '' || ct.startsWith('image/') || ct.startsWith('application/octet-stream')
+}
+
 /**
  * fetch a preview image's bytes from its server-relative preview_url.
  * cached on success at `.comfy-ts/cache/lora-previews/<sha1(url)>`. Returns null
  * when the file is missing: lora-manager SPA-fallbacks to index.html (HTML), so
- * a non-image content-type OR non-image magic bytes => no preview, not a crash.
+ * an html or video content-type OR non-image magic bytes => no preview, not a crash.
  */
 export async function fetchLoraPreviewBytes(host: ComfyHost, previewUrl: string): Promise<Uint8Array | null> {
    const storage = getComfyStorage()
@@ -332,8 +338,7 @@ export async function fetchLoraPreviewBytes(host: ComfyHost, previewUrl: string)
       // preview_url is already a full server-relative path — no /api probing
       const res = await host.fetch(previewUrl, {}, { apiPrefix: false })
       if (!res.ok) return null
-      const ct = res.headers.get('content-type') ?? ''
-      if (ct !== '' && !ct.startsWith('image/')) return null // HTML fallback etc.
+      if (!previewContentTypeMayBeImage(res.headers.get('content-type') ?? '')) return null
       const bytes = new Uint8Array(await res.arrayBuffer())
       if (!looksLikeImage(bytes)) return null
       storage.writeBytes(cachePath, bytes)
