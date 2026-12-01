@@ -139,7 +139,7 @@
       "@types/react": "^19.3.3",
       "@types/react-dom": "^19.3.0",
       "@types/ws": "^8.18.2",
-      "rvlib-shipkit": "^2.30.0",
+      "rvlib-shipkit": "^2.38.0",
       "rvlib-ts-tools": "^0.3.3"
    }
 }
