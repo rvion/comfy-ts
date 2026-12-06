@@ -33,6 +33,10 @@ export const photoToModel = host.defineWorkflow({
       background: v.text('#8c99aa'),
       /** the camera's distance for the renders; a tall full body figure needs about 2 to stay whole */
       viewDistance: v.float(1.15, { min: 0.5, max: 5 }),
+      /** the first render's turn round the model in degrees, the others follow 90° apart; 45 leads with a three quarter view */
+      viewYaw: v.float(0, { min: -180, max: 180 }),
+      /** how far above the model the camera looks down, in degrees */
+      viewPitch: v.float(15, { min: -89, max: 89 }),
       seed: v.seed(42),
    },
    build: async (b, vars, wf) => {
@@ -122,7 +126,7 @@ export const photoToModel = host.defineWorkflow({
          b.SaveGLB({ mesh: shape.outputs.mesh, filename_prefix: 'comfy-ts/photo-to-model-shape' }, { tag: 'shape' })
       // four sides and the top, as the model is (views) and as clay (shape), to judge the geometry alone
       const views = (mesh: typeof shape.outputs.mesh, modes: ('auto' | 'solid')[]) => {
-         const first = b.CreateCameraInfo({ mode: 'orbit', 'mode.yaw': 0, 'mode.pitch': 15, 'mode.distance': vars.viewDistance, camera_type: 'perspective', mesh })
+         const first = b.CreateCameraInfo({ mode: 'orbit', 'mode.yaw': vars.viewYaw, 'mode.pitch': vars.viewPitch, 'mode.distance': vars.viewDistance, camera_type: 'perspective', mesh })
          const cameras = b.CreateCameraOrbit({ camera_info: first, count: 4, yaw: 360, pitch: 0, poles: 'top' })
          for (const mode of modes) {
             const render = b.RenderMesh({ mesh, mode, width: 768, height: 768, background: vars.background, camera_info: cameras })
