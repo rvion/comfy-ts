@@ -138,7 +138,12 @@ spec = {  # name: (head, tail, parent, the capture's (from, to) joints that aim 
     'head': (neck, headTop, 'chest', ('neck1', 'centerbrow')),
 }
 for s, o in (('R', 'r'), ('L', 'l')):
-    foot = J[o + 'ank']; toe = foot + Vector((0, -0.06 * H, -0.03 * H))
+    foot = J[o + 'ank']
+    # the estimator gives no toe: the shoe's most forward point below the ankle, on this side, is the toe
+    other = J[('l' if o == 'r' else 'r') + 'ank']
+    shoe = [v.co for v in body.data.vertices if v.co.z < foot.z and (v.co - foot).length < (v.co - other).length]
+    toe = min(shoe, key=lambda c: c.y).copy() if shoe else foot + Vector((0, -0.06 * H, -0.03 * H))
+    toe.z = max(toe.z, 0.015 * H)
     spec.update({
         f'shoulder.{s}': (neck, J[o + 'sho'], 'chest', None),
         f'upperarm.{s}': (J[o + 'sho'], J[o + 'elb'], f'shoulder.{s}', (f'upperarm01.{s}', f'lowerarm01.{s}')),
@@ -253,6 +258,22 @@ elif WEIGHTS == 'heat':
         o.select_set(o in (body, rig))
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+if WEIGHTS != 'heat':
+    # each shoe is one rigid piece on its foot bone, blended into the shin over a band above the ankle: a shoe split
+    # between bones that move apart tears into shards
+    for s, o in (('R', 'r'), ('L', 'l')):
+        ank = J[o + 'ank']; other = J[('l' if o == 'r' else 'r') + 'ank']
+        lo_z, hi_z = ank.z - 0.01 * H, ank.z + 0.035 * H
+        for i, v in enumerate(body.data.vertices):
+            c = v.co
+            if c.z > hi_z or (c - ank).length > (c - other).length:
+                continue
+            k = 1.0 if c.z <= lo_z else (hi_z - c.z) / (hi_z - lo_z)
+            for g in groups.values():
+                g.remove([i])
+            groups[f'foot.{s}'].add([i], k, 'REPLACE')
+            if k < 1:
+                groups[f'shin.{s}'].add([i], 1 - k, 'REPLACE')
 # weights smoothed over the surface, then normalised: a seam between two bones bends instead of tearing
 bpy.context.view_layer.objects.active = body
 for o in bpy.context.scene.objects:
@@ -326,6 +347,10 @@ for fo in range(out_frames):
             world[n] = frame_of(n, f) @ frame_rest[n].inverted()
         elif src is None:
             world[n] = world[p]
+        elif n.startswith('foot.'):
+            # a foot turns by the capture's own turn from its rest (a foot at rest stands like hers), never aimed
+            # absolutely: her toe is the mesh's, the capture's toe joint is not on the same line
+            world[n] = (capr(src[1]) - capr(src[0])).rotation_difference(cap(f, src[1]) - cap(f, src[0]))
         else:
             d = (cap(f, src[1]) - cap(f, src[0])).normalized()
             cur = (rest[n].to_3x3() @ Vector((0, 1, 0))).normalized()
