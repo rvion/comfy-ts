@@ -353,7 +353,14 @@ cam.data.lens = 50
 target = Vector((0, 0, 0.5 * H)); dist = 2.3 * H
 pos = target + Vector((-math.sin(yaw) * math.cos(pitch), -math.cos(yaw) * math.cos(pitch), math.sin(pitch))) * dist
 cam.location = pos; cam.rotation_euler = (target - pos).to_track_quat('-Z', 'Y').to_euler()
-cycles(scene, 768, 16)
+if os.environ.get('RIG_ENGINE', 'eevee') == 'cycles':
+    cycles(scene, 768, 16)  # a path tracer: about 3 s a frame on a 4090
+else:
+    # real time on the gpu: a skinned clip needs no path tracing
+    scene.render.engine = 'BLENDER_EEVEE_NEXT'
+    scene.eevee.taa_render_samples = 4
+    scene.view_settings.view_transform = 'Standard'
+    scene.render.resolution_x = scene.render.resolution_y = 768
 scene.render.image_settings.file_format = 'PNG'
 for i, fr in enumerate([1] + [int(x) for x in os.environ.get('RIG_STILLS', '').split(',') if x]):
     scene.frame_set(fr)
@@ -362,5 +369,8 @@ for i, fr in enumerate([1] + [int(x) for x in os.environ.get('RIG_STILLS', '').s
 scene.render.image_settings.file_format = 'FFMPEG'; scene.render.ffmpeg.format = 'MPEG4'; scene.render.ffmpeg.codec = 'H264'
 scene.render.ffmpeg.constant_rate_factor = 'HIGH'; scene.render.filepath = out_mp4
 if os.environ.get('RIG_NO_CLIP') != '1':
+    import time
+    t0 = time.time()
     bpy.ops.render.render(animation=True)
+    print(f'clip {scene.frame_end} frames in {time.time() - t0:.1f}s')
 print('mp4', out_mp4)
