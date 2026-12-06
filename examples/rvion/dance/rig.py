@@ -162,7 +162,8 @@ def seg_dist(p, a, b):
 groups = {n: body.vertex_groups.new(name=n) for n in segs}
 hem = min(J['rknee'].z, J['lknee'].z) + 0.4 * (pelvis.z - min(J['rknee'].z, J['lknee'].z))
 headC = neck.lerp(headTop, 0.45); headR = (headTop - neck).length * 0.55
-for i, v in enumerate(body.data.vertices):
+WEIGHTS = os.environ.get('RIG_WEIGHTS', 'voxel')  # voxel (the default), heat or distance: the binding methods compared
+for i, v in enumerate(body.data.vertices if WEIGHTS == 'distance' else []):
     p = v.co
     if (p - headC).length < headR and p.z > neck.z:
         groups['head'].add([i], 1.0, 'REPLACE'); continue
@@ -183,6 +184,75 @@ for i, v in enumerate(body.data.vertices):
     for w, n in ws:
         if w / tot > 0.01:
             groups[n].add([i], w / tot, 'REPLACE')
+if WEIGHTS == 'voxel':
+    # geodesic voxel binding: a bone's influence travels through the inside of the body only, never across air (the
+    # skirt beside a hanging hand, the dress under an arm): the solid is voxelized, each bone's distance spreads from
+    # the voxels its segment crosses through filled voxels alone, and a vertex weighs its bones by that inside distance
+    import numpy as np
+    vox = H / 160
+    co_np = np.array([v.co[:] for v in body.data.vertices])
+    lo = co_np.min(0) - 2 * vox
+    dims = np.ceil((co_np.max(0) + 2 * vox - lo) / vox).astype(int)
+    solid = np.zeros(dims, dtype=bool)
+    # inside by ray parity along x, one ray a (y, z) column, every crossing taken
+    for jy in range(dims[1]):
+        for jz in range(dims[2]):
+            y, z = lo[1] + (jy + 0.5) * vox, lo[2] + (jz + 0.5) * vox
+            xs, o = [], Vector((lo[0], y, z))
+            while True:
+                hit = bvh.ray_cast(o, Vector((1, 0, 0)))[0]
+                if hit is None:
+                    break
+                xs.append(hit.x); o = Vector((hit.x + 1e-5, y, z))
+            for a, b in zip(xs[0::2], xs[1::2]):
+                solid[max(0, int((a - lo[0]) / vox)):int((b - lo[0]) / vox) + 1, jy, jz] = True
+    # thin shells (a skirt thinner than a voxel) count as solid where their vertices are
+    ijk = np.clip(((co_np - lo) / vox).astype(int), 0, dims - 1)
+    solid[ijk[:, 0], ijk[:, 1], ijk[:, 2]] = True
+    print(f'voxels {dims.tolist()}, solid {int(solid.sum())}')
+    INF = np.float32(1e9)
+    def spread(seed):
+        d = np.where(seed & solid, np.float32(0), INF).astype(np.float32)
+        for _ in range(int(dims.sum())):
+            m = d.copy()
+            for ax in range(3):
+                for s in (1, -1):
+                    m = np.minimum(m, np.roll(d, s, axis=ax) + 1)
+            m[~solid] = INF
+            if np.array_equal(m, d):
+                break
+            d = m
+        return d
+    gd = {}
+    for n, (a, b) in segs.items():
+        seed = np.zeros(dims, dtype=bool)
+        for k in range(41):
+            q = (np.array(a[:]) + (np.array(b[:]) - np.array(a[:])) * k / 40 - lo) / vox
+            seed[tuple(np.clip(q.astype(int), 0, dims - 1))] = True
+        if not (seed & solid).any():  # a segment in air (a bone tip past the mesh): its nearest solid voxel
+            q = np.argwhere(solid); c = ((np.array(a[:]) + np.array(b[:])) / 2 - lo) / vox
+            seed[tuple(q[np.argmin(((q - c) ** 2).sum(1))])] = True
+        gd[n] = spread(seed)[ijk[:, 0], ijk[:, 1], ijk[:, 2]] * vox
+    names_b = list(segs)
+    G = np.stack([gd[n] for n in names_b], 1)
+    for i in range(len(co_np)):
+        order = np.argsort(G[i])[:3]
+        ws = [(1.0 / (G[i, j] / H + 0.01) ** 4, names_b[j]) for j in order if G[i, j] < 1e8]
+        tot = sum(w for w, _ in ws) or 1.0
+        for w, n in ws:
+            if w / tot > 0.01:
+                groups[n].add([i], w / tot, 'REPLACE')
+elif WEIGHTS == 'heat':
+    # blender's bone heat, on the mesh merged by distance (the comparison of the binding methods)
+    for g in list(body.vertex_groups):
+        body.vertex_groups.remove(g)
+    bpy.context.view_layer.objects.active = body
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.mesh.remove_doubles(threshold=H * 1e-4); bpy.ops.object.mode_set(mode='OBJECT')
+    for o in bpy.context.scene.objects:
+        o.select_set(o in (body, rig))
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.parent_set(type='ARMATURE_AUTO')
 # weights smoothed over the surface, then normalised: a seam between two bones bends instead of tearing
 bpy.context.view_layer.objects.active = body
 for o in bpy.context.scene.objects:
@@ -191,8 +261,9 @@ bpy.ops.object.mode_set(mode='WEIGHT_PAINT')
 bpy.ops.object.vertex_group_smooth(group_select_mode='ALL', factor=0.5, repeat=4)
 bpy.ops.object.vertex_group_normalize_all(lock_active=False)
 bpy.ops.object.mode_set(mode='OBJECT')
-body.parent = rig
-mod = body.modifiers.new('rig', 'ARMATURE'); mod.object = rig
+if WEIGHTS != 'heat':  # parent_set gave the heat binding its parent and modifier already
+    body.parent = rig
+    mod = body.modifiers.new('rig', 'ARMATURE'); mod.object = rig
 
 # the capture: y up (metres of its own size) to blender z up, its front (+z) to -y
 joints = mot['joints']; ix = {n: k for k, n in enumerate(joints)}
