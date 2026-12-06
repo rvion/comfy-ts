@@ -97,6 +97,23 @@ describe('comfy-ts run: where the outputs go', () => {
       ])
    })
 
+   it('the one output of the extension --out names lands exactly there, beside numbered previews', () => {
+      const model = [{ filename: 'cut_00001.png' }, { filename: 'model_00001_.glb' }, { filename: 'views_00001.png' }]
+      expect(outputPaths({ ...base, out: 'm/kawaii.glb', items: model })).toEqual([
+         { path: '/here/m/kawaii-1.png', note: null },
+         { path: '/here/m/kawaii.glb', note: null },
+         { path: '/here/m/kawaii-3.png', note: null },
+      ])
+      // control: two outputs of that extension stay numbered, none overwrites the other
+      const twoGlb = [...model, { filename: 'shape_00001_.glb' }]
+      expect(outputPaths({ ...base, out: 'm/kawaii.glb', items: twoGlb }).map((d) => d.path)).toEqual([
+         '/here/m/kawaii-1.png',
+         '/here/m/kawaii-2.glb',
+         '/here/m/kawaii-3.png',
+         '/here/m/kawaii-4.glb',
+      ])
+   })
+
    it('an extension that is not the output one is swapped and said; no --out names it after the module', () => {
       expect(outputPaths({ ...base, out: 'line.wav', items: one })).toEqual([
          { path: '/here/line.flac', note: 'the output is .flac, not .wav' },

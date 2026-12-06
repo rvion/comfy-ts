@@ -1,6 +1,8 @@
 // one picture to a textured 3D model on windows-1: SAM 3 cuts the subject out by its name (one name a
 // line, the masks joined), TRELLIS 2 builds one object with its back by construction (structure, shape,
 // upsample, texture), then the mesh is remeshed, unwrapped and baked to a textured glb.
+// from any repo: comfy-ts run rvion/photo-to-model --image <png> --subject "<name>" --out <glb>
+// licence: TRELLIS.2 code and model MIT (microsoft/TRELLIS.2); the DINOv3 encoder under Meta's own DINOv3 licence
 // source template: 3d_pixal3d_trellis2_image_to_model.json (its Trellis 2 branch)
 // run directly:  bun examples/rvion/21-photo-to-model.cflow.ts [path/to/image.png] ["subject"] [seed]
 import { ComfyTS, exampleImagePath, v } from 'comfy-ts'
@@ -25,6 +27,12 @@ export const photoToModel = host.defineWorkflow({
       subject: v.text('bear'),
       /** textured: the whole pipeline; shape: the untextured mesh only, about a third of the time */
       model: v.choice(['textured', 'shape'], 'textured', 'model'),
+      /** also save the raw shape glb in textured mode (millions of faces, for a geometry refiner) */
+      rawShape: v.toggle(false),
+      /** the background of the view and clay renders, a hex colour */
+      background: v.text('#808080'),
+      /** the camera's distance for the renders; a tall full body figure needs about 2 to stay whole */
+      viewDistance: v.float(1.15, { min: 0.5, max: 5 }),
       seed: v.seed(42),
    },
    build: async (b, vars, wf) => {
@@ -110,13 +118,14 @@ export const photoToModel = host.defineWorkflow({
       })
       const shape = b.VaeDecodeShapeTrellis({ samples: shapeHi, vae: shapeVae })
       // the raw shape, before remesh: what a geometry refiner aligned to the cutout takes
-      b.SaveGLB({ mesh: shape.outputs.mesh, filename_prefix: 'comfy-ts/photo-to-model-shape' }, { tag: 'shape' })
+      if (vars.model === 'shape' || vars.rawShape)
+         b.SaveGLB({ mesh: shape.outputs.mesh, filename_prefix: 'comfy-ts/photo-to-model-shape' }, { tag: 'shape' })
       // four sides and the top, as the model is (views) and as clay (shape), to judge the geometry alone
       const views = (mesh: typeof shape.outputs.mesh, modes: ('auto' | 'solid')[]) => {
-         const first = b.CreateCameraInfo({ mode: 'orbit', 'mode.yaw': 0, 'mode.pitch': 15, 'mode.distance': 1.15, camera_type: 'perspective', mesh })
+         const first = b.CreateCameraInfo({ mode: 'orbit', 'mode.yaw': 0, 'mode.pitch': 15, 'mode.distance': vars.viewDistance, camera_type: 'perspective', mesh })
          const cameras = b.CreateCameraOrbit({ camera_info: first, count: 4, yaw: 360, pitch: 0, poles: 'top' })
          for (const mode of modes) {
-            const render = b.RenderMesh({ mesh, mode, width: 768, height: 768, background: '#808080', camera_info: cameras })
+            const render = b.RenderMesh({ mesh, mode, width: 768, height: 768, background: vars.background, camera_info: cameras })
             b.SaveImageWebsocket({ images: render.outputs.image }, { tag: mode === 'auto' ? 'views' : 'clay' })
          }
       }

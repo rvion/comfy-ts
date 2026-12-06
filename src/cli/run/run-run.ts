@@ -26,7 +26,8 @@ const USAGE = `comfy-ts run <name | module.cflow.ts> [--draft <name>] [--<var> <
    one generation, headless, with live progress. <name> is a module key (10-anima-t2i), the key
    without its number (anima-t2i), or a unique part of it (anima). \`comfy-ts run <name> --help\`
    lists the module's vars. --<var>-file <path> reads a text var from a file. --out a.png writes
-   there (several outputs: a-1.png, a-2.png), --out dir/ keeps the server's names, no --out
+   there (several outputs: a-1.png, a-2.png; the one output of --out's extension, such as the
+   glb of --out m.glb, keeps the exact path), --out dir/ keeps the server's names, no --out
    writes <module>-<id>.<ext> here. Text outputs go beside the first media output as <stem>.txt.
    --json prints one line with every output path, --verbose shows the library log on stderr`
 
@@ -184,6 +185,7 @@ export async function runRun(argv: string[]): Promise<number> {
          ...ex.images.map((i) => ({ filename: i.filename, bytes: i.buffer ?? null, from: i.absPath })),
          ...(ex.audios ?? []).map((a) => ({ filename: a.filename, bytes: a.bytes, from: a.absPath })),
          ...(ex.videos ?? []).map((a) => ({ filename: a.filename, bytes: a.bytes, from: a.absPath })),
+         ...(ex.models3d ?? []).map((a) => ({ filename: a.filename, bytes: a.bytes, from: a.absPath })),
       ]
       const outIsDir =
          args.out != null &&
