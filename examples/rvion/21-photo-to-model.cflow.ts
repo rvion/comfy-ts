@@ -29,8 +29,8 @@ export const photoToModel = host.defineWorkflow({
       model: v.choice(['textured', 'shape'], 'textured', 'model'),
       /** also save the raw shape glb in textured mode (millions of faces, for a geometry refiner) */
       rawShape: v.toggle(false),
-      /** the background of the view and clay renders, a hex colour */
-      background: v.text('#808080'),
+      /** the background of the view and clay renders, a hex colour; a mid slate separates white and warm colours */
+      background: v.text('#8c99aa'),
       /** the camera's distance for the renders; a tall full body figure needs about 2 to stay whole */
       viewDistance: v.float(1.15, { min: 0.5, max: 5 }),
       seed: v.seed(42),
