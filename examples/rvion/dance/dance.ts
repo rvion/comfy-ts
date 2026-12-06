@@ -29,7 +29,7 @@ function blender(args: string[], inputs: string[], outputs: string[]): void {
    const script = join(import.meta.dir, 'rig.py')
    const ssh = process.env.BLENDER_SSH
    if (ssh == null || ssh === '') {
-      run(process.env.BLENDER ?? 'blender', ['-b', '-P', script, '--', ...args])
+      run(process.env.BLENDER ?? 'blender', ['-b', '--python-exit-code', '1', '-P', script, '--', ...args])
       return
    }
    const exe = process.env.BLENDER_EXE
@@ -43,12 +43,12 @@ function blender(args: string[], inputs: string[], outputs: string[]): void {
    spawnSync('ssh', [ssh, win ? `if not exist "${work}" mkdir "${work}"` : `mkdir -p '${work}'`], { encoding: 'utf8' })
    for (const f of [script, ...inputs]) run('scp', ['-q', f, `${ssh}:${fwd(at(f))}`])
    const remote = args.map((a) => (inputs.includes(a) || outputs.includes(a) ? at(a) : a))
-   run('ssh', [ssh, `"${exe}" -b -P "${at(script)}" -- ${remote.map((a) => `"${a}"`).join(' ')}`])
+   run('ssh', [ssh, `"${exe}" -b --python-exit-code 1 -P "${at(script)}" -- ${remote.map((a) => `"${a}"`).join(' ')}`])
    for (const f of outputs) run('scp', ['-q', `${ssh}:${fwd(at(f))}`, f])
 }
 
 /** DWPose on one picture through ComfyUI's http api: its body keypoints json */
-async function dwpose(png: string, comfy: string): Promise<string> {
+async function dwpose(png: string, comfy: string, bbox = 'yolox_l.onnx'): Promise<string> {
    const form = new FormData()
    form.append('image', new Blob([readFileSync(png)], { type: 'image/png' }), basename(png))
    form.append('overwrite', 'true')
@@ -58,7 +58,7 @@ async function dwpose(png: string, comfy: string): Promise<string> {
       '1': { class_type: 'LoadImage', inputs: { image: up.name } },
       '2': {
          class_type: 'DWPreprocessor',
-         inputs: { image: ['1', 0], detect_hand: 'disable', detect_body: 'enable', detect_face: 'disable', resolution: 1024, bbox_detector: 'yolox_l.onnx', pose_estimator: 'dw-ll_ucoco_384_bs5.torchscript.pt', scale_stick_for_xinsr_cn: 'disable' },
+         inputs: { image: ['1', 0], detect_hand: 'disable', detect_body: 'enable', detect_face: 'disable', resolution: 1024, bbox_detector: bbox, pose_estimator: 'dw-ll_ucoco_384_bs5.torchscript.pt', scale_stick_for_xinsr_cn: 'disable' },
       },
       '3': { class_type: 'SavePoseKpsAsJsonFile', inputs: { pose_kps: ['2', 1], filename_prefix: prefix } },
    }
@@ -87,7 +87,12 @@ export async function dance(glb: string, motion: string, outGlb: string, o: Danc
    const [front, meta, kps] = [join(dir, `${stem}-front.png`), join(dir, `${stem}-meta.json`), join(dir, `${stem}-keypoints.json`)]
    const [mp4, png] = [join(dir, `${stem}.mp4`), join(dir, `${stem}.png`)]
    blender(['front', glb, front, meta], [glb], [front, meta])
-   writeFileSync(kps, await dwpose(front, o.comfy ?? 'http://127.0.0.1:8085'))
+   const comfy = o.comfy ?? 'http://127.0.0.1:8085'
+   let found = await dwpose(front, comfy)
+   // the person detector needs a face: a figure with a cactus or a lamp for a head is found by no box, so the pose
+   // estimator then reads the whole picture as the one figure
+   if ((JSON.parse(found) as { people?: unknown[] }[])[0]?.people?.length !== 1) found = await dwpose(front, comfy, 'None')
+   writeFileSync(kps, found)
    const tail = [o.background ?? '#8c99aa', String(o.yaw ?? 45), String(o.pitch ?? 15)]
    blender(['dance', glb, meta, kps, motion, outGlb, mp4, ...tail], [glb, meta, kps, motion], [outGlb, mp4, png])
    for (const f of [outGlb, mp4, png]) if (!existsSync(f)) throw new Error(`blender gave no ${f}`)
