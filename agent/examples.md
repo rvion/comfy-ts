@@ -37,6 +37,7 @@ examples/
    comfy-cloud/
       sdk.d.ts                   committed cloud catalog (gen:sdk:cloud)
       cloudHost.ts               shared host helper — NOT .cflow, invisible to the TUI
+      enhancerPrompts.ts/.json   the prompt enhancers' system prompts, verbatim from the templates
       <family>-<mode>.cflow.ts   the zoo, flat, family-prefixed
    images/                       bundled input images (committed, ship in the tarball)
       <subject>_<W>x<H>.jpg      exact size in the filename, see below
@@ -276,7 +277,7 @@ Wave 3 — the regenerated catalog: new families (files the earlier sweeps found
 | stable-audio3 | t2a | `audio_stable_audio_3_medium` (the `model` choice adds `audio_stable_audio_3_medium_base`: 50 steps at cfg 7; the reprompt branch is on in the template and is the `reprompt` toggle; its system prompts come from `examples/rvion/stableAudio3Prompts.ts`, shared with rvion 12; the string assembly nodes become that helper) |
 | z-image    | t2i  | `image_z_image` → `z-image-t2i-base` (undistilled: 25 steps, cfg 4, a real negative) |
 
-Wave 4 — the catalog of 2026-12-11: templates the regeneration sweep skipped as cloud-absent whose files the cloud now has. A template's prompt enhancer that is ON by default is the `enhance` toggle (on), its system prompt verbatim in `enhancerPrompts.ts` beside the zoo (plain .ts, no driver lists it); one that is off by default drops. The enhancers' string plumbing (StringReplace, PreviewAny, the switches) becomes the build:
+Wave 4 — the catalog of 2026-12-11: templates the regeneration sweep skipped as cloud-absent whose files the cloud now has. A template's prompt enhancer that is ON by default is the `enhance` toggle (on), its system prompt verbatim in `enhancerPrompts.json` beside the zoo (upstream text is data: the public voice guard reads a .json as data), named by `enhancerPrompts.ts` (plain .ts, no driver lists it); one that is off by default drops. The enhancers' string plumbing (StringReplace, PreviewAny, the switches) becomes the build:
 
 | family     | mode | template                          |
 | ---------- | ---- | --------------------------------- |
