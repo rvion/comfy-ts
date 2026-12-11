@@ -15,6 +15,8 @@ const VENDORED_NAMES: [fp: string, file: string, count: number][] = [
    ['fp:1c076794b629', 'src/manager/json/extension-node-map.json', 2],
    ['fp:1c076794b629', 'src/manager/json/github-stats.json', 2],
    ['fp:62484e22a6a5', 'examples/comfy-cloud/sdk.d.ts', 8],
+   ['fp:ac1163e44120', 'examples/comfy-cloud/sdk.d.ts', 1],
+   ['fp:c309191c26ca', 'examples/comfy-cloud/sdk.d.ts', 1],
    ['fp:62484e22a6a5', 'src/manager/json/custom-node-list.json', 2],
    ['fp:d92f4cf1e2d7', 'dist/manager/generated/KnownComfyCustomNodeName.d.cts', 9],
    ['fp:d92f4cf1e2d7', 'dist/manager/generated/KnownComfyCustomNodeName.d.ts', 9],
