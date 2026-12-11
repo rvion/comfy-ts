@@ -1417,11 +1417,6 @@ NOTE: This VAE model can also be used for image generation with OmniGen2.
      * see https://huggingface.co/Kijai/MoGe_safetensors
      */
     | "MoGe_ViT_L_fp16.safetensors"
-    /** Safetensors versions of [a/https://github.com/microsoft/MoGe](https://github.com/microsoft/MoGe)
-     * 1.26GB - https://huggingface.co/Kijai/MoGe_safetensors/resolve/main/MoGe_ViT_L_fp16.safetensors
-     * see https://huggingface.co/Kijai/MoGe_safetensors
-     */
-    | "MoGe_ViT_L_fp16.safetensors"
     /** SUPIR checkpoint model
      * 2.66GB - https://huggingface.co/Kijai/SUPIR_pruned/resolve/main/SUPIR-v0F_fp16.safetensors
      * see https://huggingface.co/Kijai/SUPIR_pruned/tree/main
@@ -2192,6 +2187,11 @@ NOTE: This VAE model can also be used for image generation with OmniGen2.
      * see https://github.com/facebookresearch/sam2#model-description
      */
     | "sam2.1_hiera_tiny.pt"
+    /** Segment Anything SAM 3.1 model (multiplex, fp16), repackaged for ComfyUI by Comfy-Org
+     * 1.75GB - https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors
+     * see https://huggingface.co/Comfy-Org/sam3.1
+     */
+    | "sam3.1_multiplex_fp16.safetensors"
     /** Antelopev2 scrfd_10g_bnkps.onnx model for InstantId. (InstantId needs all Antelopev2 models)
      * 16.9MB - https://huggingface.co/MonsterMMORPG/tools/resolve/main/scrfd_10g_bnkps.onnx
      * see https://github.com/cubiq/ComfyUI_InstantID#installation
@@ -2696,16 +2696,31 @@ NOTE: 25 frames @ 576x1024
      * see https://github.com/facebookresearch/segment-anything#model-checkpoints
      */
     | "sam_vit_b_01ec64.pth"
+    /** Segment Anything SAM model (ViT-B) in the safetensors format, from Kornia
+     * 375.0MB - https://huggingface.co/kornia/sam/resolve/main/sam_vit_b_01ec64.safetensors
+     * see https://huggingface.co/kornia/sam
+     */
+    | "sam_vit_b_01ec64.safetensors"
     /** Segmenty Anything SAM model (ViT-H)
      * 2.56GB - https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth
      * see https://github.com/facebookresearch/segment-anything#model-checkpoints
      */
     | "sam_vit_h_4b8939.pth"
+    /** Segment Anything SAM model (ViT-H) in the safetensors format, from Kornia
+     * 2.56GB - https://huggingface.co/kornia/sam/resolve/main/sam_vit_h_4b8939.safetensors
+     * see https://huggingface.co/kornia/sam
+     */
+    | "sam_vit_h_4b8939.safetensors"
     /** Segmenty Anything SAM model (ViT-L)
      * 1.25GB - https://dl.fbaipublicfiles.com/segment_anything/sam_vit_l_0b3195.pth
      * see https://github.com/facebookresearch/segment-anything#model-checkpoints
      */
     | "sam_vit_l_0b3195.pth"
+    /** Segment Anything SAM model (ViT-L) in the safetensors format, from Kornia
+     * 1.25GB - https://huggingface.co/kornia/sam/resolve/main/sam_vit_l_0b3195.safetensors
+     * see https://huggingface.co/kornia/sam
+     */
+    | "sam_vit_l_0b3195.safetensors"
     /** Greatly improved TEXT + Detail (as CLIP-L for Flux.1)
      * 931MB - https://huggingface.co/zer0int/CLIP-GmP-ViT-L-14/resolve/main/ViT-L-14-TEXT-detail-improved-hiT-GmP-HF.safetensors
      * see https://huggingface.co/zer0int
@@ -2826,11 +2841,6 @@ NOTE: 25 frames @ 576x1024
      * see https://objaverse.allenai.org/docs/zero123-xl/
      */
     | "zero123-xl.ckpt"
-    /** Stable Zero123 is a model for view-conditioned image generation based on [a/Zero123](https://github.com/cvlab-columbia/zero123).
-     * 8.58GB - https://huggingface.co/stabilityai/stable-zero123/resolve/main/stable_zero123.ckpt
-     * see https://huggingface.co/stabilityai/stable-zero123
-     */
-    | "stable_zero123.ckpt"
     /** Zero123 original checkpoints in 105000 steps.
      * 15.5GB - https://huggingface.co/cvlab/zero123-weights/resolve/main/105000.ckpt
      * see https://huggingface.co/cvlab/zero123-weights
@@ -2841,3 +2851,5 @@ NOTE: 25 frames @ 576x1024
      * see https://huggingface.co/cvlab/zero123-weights
      */
     | "zero123-165000.ckpt"
+
+

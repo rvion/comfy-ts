@@ -52,6 +52,10 @@ export type KnownComfyPluginTitle =
     | "abracadabra-comfyui"
     /** AC ComfyUI Queue Manager - https://github.com/abdullahceylan/ac-comfyui-queue-manager */
     | "AC ComfyUI Queue Manager"
+    /** ace-chat - https://github.com/AceDataCloud/AceChatComfyUI */
+    | "Ace Chat"
+    /** ace-acemusic - https://github.com/AceDataCloud/ACEMusicComfyUI */
+    | "ACE Music"
     /** ACE-Step-ComfyUI - https://github.com/ace-step/ACE-Step-ComfyUI */
     | "ACE-Step-ComfyUI"
     /** Adachi-Inpaint-Workbench - https://github.com/adachi0130/Adachi-Inpaint-Workbench */
@@ -60,6 +64,8 @@ export type KnownComfyPluginTitle =
     | "Adaptive Flow"
     /** comfyui-adaptive-guidance - https://github.com/asagi4/ComfyUI-Adaptive-Guidance */
     | "Adaptive Guidance for ComfyUI"
+    /** adaptive-step-samplers - https://github.com/YakovSava/adaptive-step-samplers */
+    | "Adaptive-step samplers (SA-Solver stochastic strength, predictor-corrector error estimate)"
     /** add_text_2_img - https://github.com/yuan199696/add_text_2_img */
     | "add_text_2_img"
     /** advance-aesthetic-score - https://github.com/randjtw/advance-aesthetic-score */
@@ -68,8 +74,6 @@ export type KnownComfyPluginTitle =
     | "Advanced CLIP Text Encode"
     /** Advanced Latent Control - https://github.com/RomanKuschanow/ComfyUI-Advanced-Latent-Control */
     | "Advanced Latent Control"
-    /** Advanced Mask Nodes - https://github.com/evanscho/ComfyUI-advanced-mask-nodes */
-    | "Advanced Mask Nodes"
     /** Advanced Model Manager - https://github.com/BISAM20/ComfyUI-advanced-model-manager */
     | "Advanced Model Manager"
     /** Advanced Photo Grain - https://github.com/tritant/ComfyUI-Advanced-Photo-Grain */
@@ -158,16 +162,22 @@ export type KnownComfyPluginTitle =
     | "Anima 3.8B LoRA Bridge"
     /** Anima Adapter Loader - https://github.com/sorryhyun/ComfyUI-Anima_lora-Adapter */
     | "Anima Adapter Loader"
+    /** Anima Artist Blend - https://github.com/seren-alegro/ComfyUI-AnimaArtistBlend */
+    | "Anima Artist Blend"
     /** Anima Artist Mixer Forge - https://github.com/peter119lee/Anima-Artist-Mixer-Forge */
     | "Anima Artist Mixer Forge"
     /** Anima Block Compile - https://github.com/sorryhyun/ComfyUI-Anima-BlockCompile */
     | "Anima Block Compile"
+    /** Anima Character Sheet Designer - https://github.com/ukr8b3g-cmyk/Anima-Character-Sheet-Designer */
+    | "Anima Character Sheet Designer"
     /** Anima DAVE (Diversity) - https://github.com/sorryhyun/ComfyUI-Anima-DAVE */
     | "Anima DAVE (Diversity)"
     /** comfyui-anima-lora-comparison - https://github.com/yunqiankuangyu/comfyui-anima-lora-comparison */
     | "Anima LoRA Comparison"
     /** Anima PiD - https://github.com/sorryhyun/ComfyUI-Anima-PiD */
     | "Anima PiD"
+    /** Anima Pixel Decoder - https://github.com/sorryhyun/ComfyUI-Anima-PixelDecoder */
+    | "Anima Pixel Decoder"
     /** Anima Prompt Architect - https://github.com/NidAll/ComfyUI-Anima-Prompt-Architect */
     | "Anima Prompt Architect"
     /** Anima Regional Canvas - https://github.com/ukr8b3g-cmyk/Anima_Regional_Canvas */
@@ -276,6 +286,8 @@ export type KnownComfyPluginTitle =
     | "Aspect Ratio Size Picker"
     /** AspectAwareTiling - https://github.com/huimengshiguang/AspectAwareTiling */
     | "AspectAwareTiling"
+    /** AssetFeed - https://github.com/assetfeed/comfyui-assetfeed */
+    | "AssetFeed"
     /** AssetThingie - https://github.com/pogo-pedagog/asset-thingie */
     | "AssetThingie"
     /** AsymFLUX2 - https://github.com/Nynxz/ComfyUI-AsymFLUX2 */
@@ -314,6 +326,8 @@ export type KnownComfyPluginTitle =
     | "Auto Aspect Latent Generator"
     /** autocrop-nps - https://github.com/WX-NPS1598/ComfyUI-Auto_Crop_By_NPS */
     | "Auto Crop By NPS"
+    /** Auto LoRA Prompt Plot - https://github.com/israeldelamoicjardin/comfyui-auto-lora-prompt-plot */
+    | "Auto LoRA Prompt Plot"
     /** autolayout - https://github.com/phineas-pta/comfyui-auto-nodes-layout */
     | "auto nodes layout"
     /** Auto Prompt Schedule - https://github.com/ReinerBforartists/comfyui_auto_prompt_schedule */
@@ -424,14 +438,20 @@ export type KnownComfyPluginTitle =
     | "BRIA AI API nodes"
     /** brushnet - https://github.com/nullquant/ComfyUI-BrushNet */
     | "BrushNet"
+    /** BSAI_ComfyUI_IndexTTS-2.5 - https://github.com/xm6018924/BSAI_ComfyUI_IndexTTS-2.5 */
+    | "BSAI_ComfyUI_IndexTTS-2.5"
     /** BSAI_ComfyUI_Nodes - https://github.com/xm6018924/BSAI_ComfyUI_Nodes */
     | "BSAI_ComfyUI_Nodes"
     /** bsai-comfyui-solarwm-h3 - https://github.com/xm6018924/BSAI_ComfyUI_SolarWM_H3 */
     | "BSAI_ComfyUI_SolarWM_H3"
+    /** BSAI_Premiere_Pro - https://github.com/xm6018924/BSAI_Premiere_Pro */
+    | "BSAI_Premiere_Pro"
     /** bsai-videomerge - https://github.com/xm6018924/BSAI_VideoMerge */
     | "BSAI_VideoMerge"
     /** BSAI-Asset-Library-Auto-List - https://github.com/xm6018924/BSAI-Asset-Library-Auto-List */
     | "BSAI-Asset-Library-Auto-List"
+    /** BSAI-ComfyUI_Contextual-Series - https://github.com/xm6018924/BSAI-ComfyUI_Contextual-Series */
+    | "BSAI-ComfyUI_Contextual-Series"
     /** BSAI-ComfyUI-AimDo-Fix - https://github.com/xm6018924/BSAI-ComfyUI-AimDo-Fix */
     | "BSAI-ComfyUI-AimDo-Fix"
     /** bsai-comfyui-facerefine - https://github.com/xm6018924/BSAI-ComfyUI-FaceRefine */
@@ -440,6 +460,8 @@ export type KnownComfyPluginTitle =
     | "BSAI-ComfyUI-FastH3"
     /** BSAI-ComfyUI-H3-Accel-Selector - https://github.com/xm6018924/BSAI-ComfyUI-H3-Accel-Selector */
     | "BSAI-ComfyUI-H3-Accel-Selector"
+    /** BSAI-ComfyUI-H3-Film-Factory - https://github.com/xm6018924/BSAI-ComfyUI-H3-Film-Factory */
+    | "BSAI-ComfyUI-H3-Film-Factory"
     /** bsai-comfyui-hardware-perf - https://github.com/xm6018924/BSAI-ComfyUI-Hardware-Perf */
     | "BSAI-ComfyUI-Hardware-Perf"
     /** BSAI-ComfyUI-MiniMax-H3-PDD-Acc - https://github.com/xm6018924/BSAI-ComfyUI-MiniMax-H3-PDD-Acc */
@@ -466,6 +488,8 @@ export type KnownComfyPluginTitle =
     | "BSAI-H3-upscale-4K"
     /** bsai-lora-stack - https://github.com/xm6018924/BSAI-Lora-Stack */
     | "BSAI-Lora-Stack"
+    /** BSAI-MiniMAX-H3-Prompt - https://github.com/xm6018924/BSAI-MiniMAX-H3-Prompt */
+    | "BSAI-MiniMAX-H3-Prompt"
     /** bsai-npu-service - https://github.com/xm6018924/BSAI-NPU-Service */
     | "BSAI-NPU-Service"
     /** bsai-qwen-prompt-enhancer - https://github.com/xm6018924/BSAI-Qwen-Prompt-Enhancer */
@@ -566,8 +590,6 @@ export type KnownComfyPluginTitle =
     | "Civitai Updater"
     /** Civitai URL Resolver for ComfyUI - https://github.com/Randy420Marsh/civitai-api-url-resolver */
     | "Civitai URL Resolver for ComfyUI"
-    /** civitai-sdk-api-nodes-for-comfyui - https://github.com/Ave-Mollan/CivitAI-SDK-API-nodes-for-ComfyUI */
-    | "civitai-sdk-api-nodes-for-comfyui"
     /** CivitaiManager - https://github.com/nregret/CivitaiManager */
     | "CivitaiManager"
     /** comfyui-claude-cli-vision-text-node - https://github.com/RandyHaylor/comfyui-claude-cli-vision-text-node */
@@ -604,6 +626,8 @@ export type KnownComfyPluginTitle =
     | "CNP Crop And Paste"
     /** cn-translator - https://github.com/SleeeepyZhou/ComfyUI-CNtranslator */
     | "CNtranslator"
+    /** coda-comfy-tools - https://github.com/codalanguez/CodaComfy-Nodes */
+    | "CodaComfy Nodes"
     /** color2rgb - https://github.com/vxinhao/color2rgb */
     | "color2rgb"
     /** Colorist Delivery Bay - https://github.com/Atomic-Trash/ComfyUI-DeliveryBay */
@@ -1276,6 +1300,8 @@ export type KnownComfyPluginTitle =
     | "ComfyUI Krea Palette Tools"
     /** ComfyUI Krea Reference - https://github.com/kgilper/krea-reference */
     | "ComfyUI Krea Reference"
+    /** ComfyUI Krea2 Enhancer - https://github.com/perfectgf/ComfyUI-Krea2-Enhancer */
+    | "ComfyUI Krea2 Enhancer"
     /** ComfyUI Krea2 Style Transfer - https://github.com/jieg9341-lab/ComfyUI-Krea2-StyleTransfer */
     | "ComfyUI Krea2 Style Transfer"
     /** Comfyui Krs Nodes - https://github.com/KursatAs/KrsNodes */
@@ -1328,8 +1354,6 @@ export type KnownComfyPluginTitle =
     | "ComfyUI Load and Save file to S3"
     /** ComfyUI Load From URL - https://github.com/g0kuvonlange/ComfyUI-Load-From-URL */
     | "ComfyUI Load From URL"
-    /** ComfyUI Load Image From URL - https://github.com/papcorns/ComfyUI-Papcorns-Node-LoadImageFromUrl */
-    | "ComfyUI Load Image From URL"
     /** ComfyUI Load Image Media Browser - https://github.com/puk77/ComfyUI-Load-Image-Media-Browser */
     | "ComfyUI Load Image Media Browser"
     /** load-image-url - https://github.com/Braeden90000/comfyui-load-image-url */
@@ -1822,8 +1846,6 @@ export type KnownComfyPluginTitle =
     | "ComfyUI SVG Visual Normalize & Margin Node"
     /** ComfyUI Switch Any Node - https://github.com/AdamShuo/ComfyUI_Switch */
     | "ComfyUI Switch Any Node"
-    /** ComfyUI Sync Lipsync Node - https://github.com/wasilone11/comfyui-sync-lipsync-node */
-    | "ComfyUI Sync Lipsync Node"
     /** ComfyUI Sync PVM Node - https://github.com/wasilone11/comfyui-pvm-node */
     | "ComfyUI Sync PVM Node"
     /** ComfyUI-Tab-Cycle - https://github.com/muerrilla/ComfyUI-Tab-Cycle */
@@ -3402,8 +3424,6 @@ export type KnownComfyPluginTitle =
     | "comfyui-aichat"
     /** ComfyUI-AICoser-Tools - https://github.com/aicoser-sister/ComfyUI-AICoser-Tools */
     | "ComfyUI-AICoser-Tools"
-    /** comfyui-aigifmaker - https://github.com/hanshs474/ComfyUI-aigifmaker */
-    | "ComfyUI-aigifmaker"
     /** ComfyUI-aihub-workflow-exposer - https://github.com/otavanopisto/ComfyUI-aihub-workflow-exposer */
     | "ComfyUI-aihub-workflow-exposer"
     /** ComfyUI-AIMDO-XPU - https://github.com/allanmeng/ComfyUI-AIMDO-XPU */
@@ -4550,8 +4570,6 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-ELLA"
     /** ComfyUI-ELLA-wrapper - https://github.com/kijai/ComfyUI-ELLA-wrapper */
     | "ComfyUI-ELLA-wrapper"
-    /** comfyui-emaki - https://github.com/hanshs474/ComfyUI-emaki */
-    | "ComfyUI-emaki"
     /** ComfyUI-EmbeddingPipelineAnalytics - https://github.com/fblissjr/ComfyUI-EmbeddingPipelineAnalytics */
     | "ComfyUI-EmbeddingPipelineAnalytics"
     /** embeddings-tools - https://github.com/ZeDarkAdam/ComfyUI-Embeddings-Tools */
@@ -4822,8 +4840,6 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-FluxDetailGuidance"
     /** ComfyUI-FluxExt-MZ - https://github.com/MinusZoneAI/ComfyUI-FluxExt-MZ */
     | "ComfyUI-FluxExt-MZ"
-    /** ComfyUI-FluxHallucinate - https://github.com/isam2024/ComfyUI-FluxHallucinate */
-    | "ComfyUI-FluxHallucinate"
     /** ComfyUI-FluxProgressiveLockedUpscale - https://github.com/lookuters22/ComfyUI-FluxProgressiveLockedUpscale */
     | "ComfyUI-FluxProgressiveLockedUpscale"
     /** ComfyUI-FluxRegionAttention - https://github.com/attashe/ComfyUI-FluxRegionAttention */
@@ -4886,8 +4902,6 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-free-drag-crop"
     /** ComfyUI-Free-GPU - https://github.com/CY-CHENYUE/ComfyUI-Free-GPU */
     | "ComfyUI-Free-GPU"
-    /** comfyui-freeimagetovideo - https://github.com/hanshs474/ComfyUI-FreeImageToVideo */
-    | "ComfyUI-FreeImageToVideo"
     /** ComfyUI-FreeMemory - https://github.com/ShmuelRonen/ComfyUI-FreeMemory */
     | "ComfyUI-FreeMemory"
     /** ComfyUI-Freepik - https://github.com/febogallo/ComfyUI-Freepik */
@@ -4994,6 +5008,8 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-GGUF-FantasyTalking"
     /** ComfyUI-GGUF-FX - https://github.com/weekii/ComfyUI-GGUF-FX */
     | "ComfyUI-GGUF-FX"
+    /** comfyui-gguf-next - https://github.com/Zrn59/ComfyUI-GGUF-Next */
+    | "ComfyUI-GGUF-Next"
     /** comfyui-gguf-prompt-rewriter - https://github.com/hlibr/ComfyUI-GGUF-Prompt-Rewriter */
     | "comfyui-gguf-prompt-rewriter"
     /** ComfyUI-GHNodes - https://github.com/linguohui/ComfyUI-GHNodes */
@@ -5156,6 +5172,8 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-HiggsAudio"
     /** higgs-audio-wrapper - https://github.com/ShmuelRonen/ComfyUI-HiggsAudio_Wrapper */
     | "ComfyUI-HiggsAudio_Wrapper"
+    /** comfyui-higgsfield - https://github.com/jutsuhq/ComfyUI-Higgsfield */
+    | "ComfyUI-Higgsfield"
     /** ComfyUI-Higgsfield-Direct - https://github.com/jeremieLouvaert/ComfyUI-Higgsfield-Direct */
     | "ComfyUI-Higgsfield-Direct"
     /** ComfyUI-HigherBitDepthSaveImage - https://github.com/aimerib/ComfyUI_HigherBitDepthSaveImage */
@@ -5618,8 +5636,6 @@ export type KnownComfyPluginTitle =
     | "comfyui-Karga_RemoteWorkflow"
     /** comfyui-Karga_RemoteWorkflows - https://github.com/kapakahi/comfyui-Karga_RemoteWorkflows */
     | "comfyui-Karga_RemoteWorkflows"
-    /** comfyui-kavel - https://github.com/hanshs474/ComfyUI-Kavel */
-    | "ComfyUI-Kavel"
     /** ComfyUI-KEEP - https://github.com/wildminder/ComfyUI-KEEP */
     | "ComfyUI-KEEP"
     /** comfyui-keep-multiple-tabs - https://github.com/Taremin/comfyui-keep-multiple-tabs */
@@ -5666,7 +5682,7 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-KleinRefGrid"
     /** comfyui-kling-wrapper - https://github.com/magicwang1111/Comfyui-Kling-Wrapper */
     | "Comfyui-Kling-Wrapper"
-    /** ComfyUI-KLingAI-API - https://github.com/KwaiVGI/ComfyUI-KLingAI-API */
+    /** ComfyUI-KLingAI-API - https://github.com/KlingAIResearch/ComfyUI-KLingAI-API */
     | "ComfyUI-KLingAI-API"
     /** ComfyUI-KM-VideoReview - https://github.com/KasunMalinda/ComfyUI-KM-VideoReview */
     | "ComfyUI-KM-VideoReview"
@@ -5746,8 +5762,6 @@ export type KnownComfyPluginTitle =
     | "comfyui-lance-nodes"
     /** ComfyUI-LASED-mask - https://github.com/MushroomFleet/ComfyUI-LASED-mask */
     | "ComfyUI-LASED-mask"
-    /** comfyui-latent-astronaut-suite - https://github.com/latentastronaut/comfyui-latent-astronaut-suite */
-    | "comfyui-latent-astronaut-suite"
     /** ComfyUI-latent-eval - https://github.com/herczy/ComfyUI-latent-eval */
     | "ComfyUI-latent-eval"
     /** latent-modifier - https://github.com/Clybius/ComfyUI-Latent-Modifiers */
@@ -5894,8 +5908,6 @@ export type KnownComfyPluginTitle =
     | "comfyui-llm-api-client"
     /** llm-assistant - https://github.com/longgui0318/comfyui-llm-assistant */
     | "comfyui-llm-assistant"
-    /** Comfyui-LLM-Chat - https://github.com/Zeknes/Comfyui-LLM-Chat */
-    | "Comfyui-LLM-Chat"
     /** ComfyUI-LLM-Client - https://github.com/ytoaa/ComfyUI-LLM-Client */
     | "ComfyUI-LLM-Client"
     /** ComfyUI-LLM-CLIP - https://github.com/molbal/ComfyUI-LLM-CLIP */
@@ -6384,6 +6396,8 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-ModelMergeCosmosPredict-2B-Slerp"
     /** ComfyUI-ModelMetadataReader - https://github.com/kana112233/ComfyUI-ModelMetadataReader */
     | "ComfyUI-ModelMetadataReader"
+    /** ComfyUI-ModelMirror - https://github.com/AinJuZen/ComfyUI-ModelMirror */
+    | "ComfyUI-ModelMirror"
     /** ModelQuantizer - https://github.com/lum3on/ComfyUI-ModelQuantizer */
     | "ComfyUI-ModelQuantizer"
     /** ComfyUI-ModelSamplingSD3Advanced - https://github.com/SparknightLLC/ComfyUI-ModelSamplingSD3Advanced */
@@ -7482,8 +7496,6 @@ export type KnownComfyPluginTitle =
     | "COMFYUI-ReplacePartOfImage"
     /** ComfyUI-ReplenishNodes - https://github.com/hben35096/ComfyUI-ReplenishNodes */
     | "ComfyUI-ReplenishNodes"
-    /** ComfyUI-Replicate - https://github.com/replicate/comfyui-replicate */
-    | "ComfyUI-Replicate"
     /** ComfyUI-RequestNodes - https://github.com/felixszeto/ComfyUI-RequestNodes */
     | "ComfyUI-RequestNodes"
     /** request-poster - https://github.com/aburahamu/ComfyUI-RequestsPoster */
@@ -7534,6 +7546,8 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-RH-Bernini-Full"
     /** ComfyUI-Rhythm-Tracks - https://github.com/grmchn/ComfyUI-Rhythm-Tracks */
     | "ComfyUI-Rhythm-Tracks"
+    /** ComfyUI-RiceRabbit-Tools - https://github.com/zhulinyv/ComfyUI-RiceRabbit-Tools */
+    | "ComfyUI-RiceRabbit-Tools"
     /** ricklove - https://github.com/ricklove/comfyui-ricklove */
     | "comfyui-ricklove"
     /** ComfyUI-RIFE - https://github.com/er1cw00/ComfyUI-RIFE */
@@ -7568,6 +7582,8 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-RPG-Characters"
     /** ComfyUI-RR-JointTagger - https://github.com/silveroxides/ComfyUI-RR-JointTagger */
     | "ComfyUI-RR-JointTagger"
+    /** ComfyUI-RS_WorkspaceManager - https://github.com/Raykosan/ComfyUI-RS_WorkspaceManager */
+    | "ComfyUI-RS_WorkspaceManager"
     /** ComfyUI-RT-HeartMuLa - https://github.com/monnky/ComfyUI-RT-HeartMuLa */
     | "ComfyUI-RT-HeartMuLa"
     /** ComfyUI-RT-LTX2-RareTools - https://github.com/monnky/ComfyUI-RT-LTX2-RareTools */
@@ -7684,8 +7700,6 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-SaveMem"
     /** savequeues - https://github.com/pkpkTech/ComfyUI-SaveQueues */
     | "ComfyUI-SaveQueues"
-    /** comfyui-saymaker - https://github.com/hanshs474/ComfyUI-SayMaker */
-    | "ComfyUI-SayMaker"
     /** comfyui-sbs-long-video - https://github.com/oskar13/comfyui-sbs-long-video */
     | "comfyui-sbs-long-video"
     /** sbtools - https://github.com/Amatsukast/ComfyUI-SBTools */
@@ -7888,8 +7902,6 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-Simple-Prompt"
     /** ComfyUI-Simple-Prompt-Batcher - https://github.com/ai-joe-git/ComfyUI-Simple-Prompt-Batcher */
     | "ComfyUI-Simple-Prompt-Batcher"
-    /** ComfyUI-Simple-Selector - https://github.com/StarIICraft/ComfyUI-Simple-Selector */
-    | "ComfyUI-Simple-Selector"
     /** ComfyUI-Simple-VFI - https://github.com/ComplexRobot/ComfyUI-Simple-VFI */
     | "ComfyUI-Simple-VFI"
     /** ComfyUI-SimpleChat - https://github.com/Moeblack/ComfyUI-SimpleChat */
@@ -7988,8 +8000,6 @@ export type KnownComfyPluginTitle =
     | "Comfyui-Sparse-Attention"
     /** ComfyUI-Speaker-Isolation - https://github.com/pmarmotte2/ComfyUI-Speaker-Isolation */
     | "ComfyUI-Speaker-Isolation"
-    /** comfyui-specar - https://github.com/statite-ai/ComfyUI-SpecAR */
-    | "ComfyUI-SpecAR"
     /** ComfyUI-Spectral-Preprocessing-Nodes - https://github.com/EdoardoGuerriero/ComfyUI-Spectral-Preprocessing-Nodes */
     | "ComfyUI-Spectral-Preprocessing-Nodes"
     /** ComfyUI-SpectralVAEDetailer - https://github.com/SparknightLLC/ComfyUI-SpectralVAEDetailer */
@@ -8084,6 +8094,8 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-StoryMaker"
     /** ComfyUI-Stream-Pack - https://github.com/livepeer/ComfyUI-Stream-Pack */
     | "ComfyUI-Stream-Pack"
+    /** comfyui-specar - https://github.com/statite-ai/ComfyUI-StrideAR */
+    | "ComfyUI-StrideAR"
     /** ComfyUI-String-Chain - https://github.com/uihp/ComfyUI-String-Chain */
     | "ComfyUI-String-Chain"
     /** ComfyUI-String-Helper - https://github.com/liuqianhonga/ComfyUI-String-Helper */
@@ -8236,6 +8248,8 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-TeaCache"
     /** ComfyUI-TeaCacheHunyuanVideo - https://github.com/facok/ComfyUI-TeaCacheHunyuanVideo */
     | "ComfyUI-TeaCacheHunyuanVideo"
+    /** comfyui-teamorouter - https://github.com/2867297362mjb-sketch/comfyui-teamorouter */
+    | "comfyui-teamorouter"
     /** teanodes - https://github.com/TeaCrab/ComfyUI-TeaNodes */
     | "ComfyUI-TeaNodes"
     /** ComfyUI-TechsToolz - https://github.com/robin-collins/ComfyUI-TechsToolz */
@@ -8604,8 +8618,6 @@ export type KnownComfyPluginTitle =
     | "ComfyUI-VdoFlash"
     /** ComfyUI-Vector-Engine - https://github.com/dzy1128/ComfyUI-Vector-Engine */
     | "ComfyUI-Vector-Engine"
-    /** comfyui-veida - https://github.com/hanshs474/ComfyUI-Veida */
-    | "ComfyUI-Veida"
     /** ComfyUI-Venice-API - https://github.com/DraconicDragon/ComfyUI-Venice-API */
     | "ComfyUI-Venice-API"
     /** ComfyUI-Veo2-Experimental - https://github.com/ShmuelRonen/ComfyUI-Veo2-Experimental */
@@ -9480,10 +9492,14 @@ export type KnownComfyPluginTitle =
     | "Extra Models for ComfyUI"
     /** comfyui_extractstoryboards - https://github.com/gitadmini/comfyui_extractstoryboards */
     | "ExtractStoryboards"
+    /** Eyes4AI Text Repair - https://github.com/bewizsky/eyes4ai-text-repair */
+    | "Eyes4AI Text Repair"
     /** EzAudio-ComfyUI - https://github.com/AIFSH/EzAudio-ComfyUI */
     | "EzAudio-ComfyUI"
     /** F5-TTS-ComfyUI - https://github.com/AIFSH/F5-TTS-ComfyUI */
     | "F5-TTS-ComfyUI"
+    /** comfyui-fablun - https://github.com/Crimson-Pass/ComfyUI-Fablun */
+    | "Fablun AI Video & Image (H3 Pro Swap)"
     /** faceanalysis - https://github.com/cubiq/ComfyUI_FaceAnalysis */
     | "Face Analysis for ComfyUI"
     /** facecompare - https://github.com/czcz1024/Comfyui-FaceCompare */
@@ -9496,12 +9512,12 @@ export type KnownComfyPluginTitle =
     | "Face Restorer for ComfyUI"
     /** Face Style Preset (for FaceDetailer) - https://github.com/artfat-creator/ComfyUI-Face-Style-Preset-for-FaceDetailer- */
     | "Face Style Preset (for FaceDetailer)"
+    /** face-transform - https://github.com/AceDataCloud/FaceTransformComfyUI */
+    | "Face Transform"
     /** Face-Aligned Center - https://github.com/serhiiyashyn-sf/comfyui-face-aligned-center */
     | "Face-Aligned Center"
     /** FaceFusion ComfyUI - https://github.com/facefusion/facefusion-comfyui */
     | "FaceFusion ComfyUI"
-    /** Facefusion_comfyui - https://github.com/huygiatrng/Facefusion_comfyui */
-    | "Facefusion_comfyui"
     /** faceless - https://github.com/jeffy5/comfyui-faceless-node */
     | "Faceless Node for ComfyUI"
     /** face-cf - https://github.com/mav-rik/facerestore_cf */
@@ -9554,6 +9570,8 @@ export type KnownComfyPluginTitle =
     | "FireRedTTS-ComfyUI"
     /** First Frame & Last Frame Extractor - https://github.com/RmaNMetaverse/ComfyUI-FirstframeLastframeExtractor */
     | "First Frame & Last Frame Extractor"
+    /** fish-audio - https://github.com/AceDataCloud/FishAudioComfyUI */
+    | "Fish Audio"
     /** FitDiT - https://github.com/Jash-Vora/ComfyUI-GarmentDiT */
     | "FitDiT"
     /** fitdit - https://github.com/BoyuanJiang/FitDiT/tree/FitDiT-ComfyUI */
@@ -9588,12 +9606,18 @@ export type KnownComfyPluginTitle =
     | "Flow - Streamlined Way to ComfyUI"
     /** Flow Momentum Sampler - https://github.com/seren-alegro/ComfyUI-FlowMomentum */
     | "Flow Momentum Sampler"
+    /** flow-sde-research - https://github.com/YakovSava/flow-sde-research */
+    | "Flow-SDE Sampler (curvature- and error-adaptive stochasticity)"
     /** research-unipc-dpmpp - https://github.com/YakovSava/research-unipc-dpmpp */
     | "Flow-WLS & DPM++ Extended Samplers"
+    /** flow-wls-research - https://github.com/YakovSava/flow-wls-research */
+    | "Flow-WLS Sampler (regularized multistep, quantization study)"
     /** FlowCV - https://github.com/Koren-cy/FlowCV */
     | "FlowCV"
     /** flowpath - https://github.com/maartenharms/comfyui-flowpath */
     | "FlowPath"
+    /** flux - https://github.com/AceDataCloud/FluxComfyUI */
+    | "Flux"
     /** flux3-pe-gguf-t8 - https://github.com/T8mars/Comfyui-Flux3-PE-GGUF-T8 */
     | "FLUX 3 PE GGUF (T8)"
     /** Flux Block LoRA Merger - https://github.com/tritant/ComfyUI_Flux_Block_Lora_Merger */
@@ -9606,6 +9630,8 @@ export type KnownComfyPluginTitle =
     | "Flux LoRA Merger"
     /** Flux Pro Nodes for ComfyUI - https://github.com/Altair200333/ComfyUI_Flux_1.1_PRO */
     | "Flux Pro Nodes for ComfyUI"
+    /** flux-pro-studio - https://github.com/kama0630-cmyk/ComfyUI-FLUX-Pro-Studio */
+    | "FLUX Pro Studio (Fast Preview, Polish & Detail Daemon)"
     /** fluxpromptenhancer - https://github.com/marduk191/ComfyUI-Fluxpromptenhancer */
     | "Flux Prompt Enhance Node for ComfyUI"
     /** Flux Prompt Generator for ComfyUI - https://github.com/fairy-root/Flux-Prompt-Generator */
@@ -9690,6 +9716,8 @@ export type KnownComfyPluginTitle =
     | "GenAsset"
     /** Genius Nodes - https://github.com/GeniusGQ/ComfyUI-Genius-Nodes */
     | "Genius Nodes"
+    /** genmagic - https://github.com/yumaheymans/comfyui-genmagic */
+    | "GenMagic (450+ AI Models: Image, Video, Speech, Music & Text)"
     /** geocine-comfyui - https://github.com/geocine/geocine-comfyui */
     | "geocine-comfyui"
     /** geowizard - https://github.com/kijai/ComfyUI-Geowizard */
@@ -9706,6 +9734,8 @@ export type KnownComfyPluginTitle =
     | "Ghost2_Comfyui"
     /** GIF Toolkit - https://github.com/oekobudde/ComfyUI-GIFToolkit */
     | "GIF Toolkit"
+    /** giky-api-comfyui-catalog - https://github.com/shisan12323/giky-api-comfyui-catalog */
+    | "Giky API Catalog Pricing"
     /** GKK·CosyVoice - https://github.com/benda1989/CosyVoice2_ComfyUI */
     | "GKK·CosyVoice"
     /** GKK·Sonic - https://github.com/benda1989/Sonic_ComfyUI */
@@ -9724,10 +9754,14 @@ export type KnownComfyPluginTitle =
     | "Google Nano"
     /** google-photos-loader - https://github.com/lazniak/comfyui-google-photos-loader */
     | "Google Photos Loader - by PabloGFX"
+    /** google-search - https://github.com/AceDataCloud/GoogleSearchComfyUI */
+    | "Google Search"
     /** Gprompts - https://github.com/GadzoinksOfficial/comfyui_gprompts */
     | "Gprompts"
     /** GPSupps - https://github.com/Goshe-nite/comfyui-gps-supplements */
     | "GPS' Supplements for ComfyUI"
+    /** gpt-image - https://github.com/AceDataCloud/GPTImageComfyUI */
+    | "GPT Image"
     /** GPT img - https://github.com/hub2vu/Comfyui-GPT-img-node */
     | "GPT img"
     /** gpt-image-2-comfyui - https://github.com/Anil-matcha/gpt-image-2-comfyui */
@@ -9740,6 +9774,8 @@ export type KnownComfyPluginTitle =
     | "graphNavigator"
     /** Gridswapper - https://github.com/kinfolk0117/ComfyUI_GridSwapper */
     | "Gridswapper"
+    /** grok - https://github.com/AceDataCloud/GrokComfyUI */
+    | "Grok"
     /** Groq Nodes - https://github.com/brayevalerien/ComfyUI-GroqNodes */
     | "Groq Nodes"
     /** GrsAI api in ComfyUI - https://github.com/31702160136/ComfyUI-GrsAI */
@@ -9790,8 +9826,12 @@ export type KnownComfyPluginTitle =
     | "HandFixer"
     /** handynode - https://github.com/anhkhoatranle30/Handy-Nodes-ComfyUI */
     | "Handy Node ComfyUI"
+    /** happy-horse - https://github.com/AceDataCloud/HappyHorseComfyUI */
+    | "Happy Horse"
     /** harrlogos-prompt-builder - https://github.com/NotHarroweD/Harronode */
     | "Harrlogos Prompt Builder Node"
+    /** comfyui-haryai - https://github.com/haryai-com/comfyui-haryai */
+    | "HaryAI"
     /** HavocsCall's Custom ComfyUI Nodes - https://github.com/HavocsCall/comfyui_HavocsCall_Custom_Nodes */
     | "HavocsCall's Custom ComfyUI Nodes"
     /** lzcnodes - https://github.com/1shadow1/hayo_comfyui_nodes */
@@ -9996,8 +10036,6 @@ export type KnownComfyPluginTitle =
     | "Immac Style Mixer"
     /** Impact Pack - FaceDetailer Cycle Denoise - https://github.com/un4ssociated/comfyui-impact-pack-cycledenoise */
     | "Impact Pack - FaceDetailer Cycle Denoise"
-    /** INDG_CustomNodes - https://github.com/SorenWeile/INDG_CustomNodes */
-    | "INDG_CustomNodes"
     /** et_infoutils - https://github.com/exectails/comfyui-et_infoutils */
     | "Info Utils"
     /** InitialB Util - https://github.com/benjiyaya/Comfyui_InitialB_Util */
@@ -10118,8 +10156,12 @@ export type KnownComfyPluginTitle =
     | "Klein Pruned Text Encoder Loader"
     /** Klein Tiled Upscaler - https://github.com/Gavr728/ComfyUI_KleinTiledUpscaler */
     | "Klein Tiled Upscaler"
+    /** kling - https://github.com/AceDataCloud/KlingComfyUI */
+    | "Kling"
     /** klinter - https://github.com/klinter007/klinter_nodes */
     | "Klinter_nodes"
+    /** kludge - https://github.com/joykst96/comfyui-kludge */
+    | "kludge"
     /** KMCDev Nodes - https://github.com/kevinmcmahondev/comfyui-kmcdev-image-filter-adjustments */
     | "KMCDev Nodes"
     /** kmlbdh Video Combine (Smart + Tiled) - https://github.com/kmlbdh/ComfyUI-kmlbdh-VideoCombine */
@@ -10148,6 +10190,8 @@ export type KnownComfyPluginTitle =
     | "Krea 2 Ostris Edit"
     /** Krea 2 Reference - https://github.com/KonokoAz/ComfyUI-Krea2-Reference */
     | "Krea 2 Reference"
+    /** krea2-studio-pack - https://github.com/kama0630-cmyk/ComfyUI-Krea2-Studio-Pack */
+    | "Krea 2 Studio Pack (Multi-Character & Factory)"
     /** Krea Moodboards - https://github.com/Andro-Meta/ComfyUI-Krea-Moodboards */
     | "Krea Moodboards"
     /** Krea Reason - https://github.com/shootthesound/ComfyUI-KreaReason */
@@ -10310,6 +10354,8 @@ export type KnownComfyPluginTitle =
     | "LoRA Optimizer"
     /** lora-powermerger - https://github.com/larsupb/LoRA-Merger-ComfyUI */
     | "LoRA Power-Merger ComfyUI"
+    /** LoRA Preset (saved in workflow) - https://github.com/RasmonT/comfyui-workflow-lora-presets */
+    | "LoRA Preset (saved in workflow)"
     /** LoRA Range Loader - https://github.com/esp-dev/comfyui-lora-range-loader */
     | "LoRA Range Loader"
     /** LoRA Stacker CivitAI Tags - https://github.com/KoleTackney/lora-stacker-civitai-tags */
@@ -10366,12 +10412,6 @@ export type KnownComfyPluginTitle =
     | "MAGICMATCH"
     /** Magik Alert - https://github.com/IA-gyz/comfyui-magik-alert */
     | "Magik Alert"
-    /** Magik Basic Nodes - https://github.com/IA-gyz/comfyui-magik-basic-nodes */
-    | "Magik Basic Nodes"
-    /** Magik Booleangate - https://github.com/IA-gyz/comfyui-magik-booleangate */
-    | "Magik Booleangate"
-    /** Magik Clone Output - https://github.com/IA-gyz/comfyui-magik-clone-output */
-    | "Magik Clone Output"
     /** Magik Color Correct - https://github.com/IA-gyz/comfyui-magik-color-correct */
     | "Magik Color Correct"
     /** Magik Color Postpro - https://github.com/IA-gyz/comfyui-magik-color-postpro */
@@ -10460,6 +10500,8 @@ export type KnownComfyPluginTitle =
     | "MI nodes"
     /** mickmumpitz-nodes - https://github.com/mickmumpitz/ComfyUI-Mickmumpitz-Nodes */
     | "Mickmumpitz-Nodes"
+    /** midjourney - https://github.com/AceDataCloud/MidjourneyComfyUI */
+    | "Midjourney"
     /** MIGraphX Node for ComfyUI - https://github.com/pnikolic-amd/ComfyUI_MIGraphX */
     | "MIGraphX Node for ComfyUI"
     /** inpaint - https://github.com/mihaiiancu/ComfyUI_Inpaint */
@@ -10474,6 +10516,8 @@ export type KnownComfyPluginTitle =
     | "MiniCPM‑V‑4 (GGUF) for ComfyUI"
     /** MiniMates-ComfyUI - https://github.com/AIFSH/MiniMates-ComfyUI */
     | "MiniMates-ComfyUI"
+    /** ace-minimax-h3 - https://github.com/AceDataCloud/MiniMaxH3ComfyUI */
+    | "MiniMax H3"
     /** MiniMax H3 - Resolution Selector (ZeroHackz) - https://github.com/ZeroHackz/ComfyUI-ResolutionSelector */
     | "MiniMax H3 - Resolution Selector (ZeroHackz)"
     /** MiniMax H3 Audio Transplant - https://github.com/Molinist/ComfyUI-MiniMaxH3-Audio-Transplant */
@@ -10530,6 +10574,8 @@ export type KnownComfyPluginTitle =
     | "mm-comfyui-megamask"
     /** mmaker/Color Enhance - https://git.mmaker.moe/mmaker/sd-webui-color-enhance */
     | "mmaker/Color Enhance"
+    /** moback-turbo - https://github.com/Orange-3DV-Team/MoBack */
+    | "MoBack-Turbo"
     /** Modal Sync - https://github.com/ttulttul/ComfyUI-Modal */
     | "Modal Sync"
     /** Mode_personal_node - https://github.com/transcendedhacker/Mode_personal_node */
@@ -10556,6 +10602,8 @@ export type KnownComfyPluginTitle =
     | "Moebius Inpainting"
     /** molbals-stats - https://github.com/molbal/ComfyUI-molbals-stats */
     | "molbals-stats"
+    /** momentum-cfg-samplers-research - https://github.com/YakovSava/momentum-cfg-samplers-research */
+    | "Momentum samplers for flow models (EMA momentum, damped extrapolation, any-sampler filter)"
     /** Monja Image Validator - https://github.com/andremonjardim/comfyui-image-validator */
     | "Monja Image Validator"
     /** Monks-Prompt-Enhancer-ComfyUI-Node - https://github.com/Experience-Monks/Monks-Prompt-Enhancer-ComfyUI-Node */
@@ -10646,6 +10694,8 @@ export type KnownComfyPluginTitle =
     | "My_sample-scheduler_GATTO"
     /** Nanaix Image Nodes - https://github.com/nan-boop/NanAix_comfyui */
     | "Nanaix Image Nodes"
+    /** nano-banana - https://github.com/AceDataCloud/NanoBananaComfyUI */
+    | "Nano Banana"
     /** NanoBanana FaceSwap - https://github.com/IxMxAMAR/ComfyUI-NanoBanana-FaceSwap */
     | "NanoBanana FaceSwap"
     /** Native Looper - https://github.com/masteroleary/ComfyUI-LooperNode */
@@ -10896,8 +10946,6 @@ export type KnownComfyPluginTitle =
     | "Panoramic Image Stitcher"
     /** pants - https://github.com/pants007/comfy-pants */
     | "pants"
-    /** Papcorns ComfyUI Custom Nodes - https://github.com/papcorns/Papcorns-Comfyui-Custom-Nodes */
-    | "Papcorns ComfyUI Custom Nodes"
     /** comfyui-paxa - https://github.com/paxalabs/comfyui-paxa */
     | "Paxa TTS for Thai, English and Mandarin"
     /** pcvideomask - https://github.com/pavelchezcin/pcvideomask */
@@ -10972,6 +11020,8 @@ export type KnownComfyPluginTitle =
     | "Placeholder-Replacer-By-ID"
     /** PlagueKind-Nodes - https://github.com/PlagueKind/ComfyUI-PlagueKind-Nodes */
     | "PlagueKind-Nodes"
+    /** PLaMo Prompt Translator - https://github.com/ukr8b3g-cmyk/ComfyUI-PLaMo-Prompt-Translator */
+    | "PLaMo Prompt Translator"
     /** playbook-3d - https://github.com/playbook3d/playbook3d-comfyui-nodes */
     | "Playbook Nodes"
     /** plugin_downloader - https://github.com/huihuihuiz/plugin_downloader */
@@ -11114,6 +11164,8 @@ export type KnownComfyPluginTitle =
     | "Qwen Camera Selector"
     /** Qwen Clothing Selector - https://github.com/xxchinenxx/ComfyUI-QwenClothingSelector */
     | "Qwen Clothing Selector"
+    /** qwen-image - https://github.com/AceDataCloud/QwenImageComfyUI */
+    | "Qwen Image"
     /** Qwen Image 2.1 Character Sheet Designer - https://github.com/ukr8b3g-cmyk/Qwen-Image-2.1-Character-Sheet-Designer */
     | "Qwen Image 2.1 Character Sheet Designer"
     /** qwen-layers-diffuser-pipeline - https://github.com/EricRollei/Qwen_Layers_Diffuser_Pipeline_Comfyui */
@@ -11332,8 +11384,8 @@ export type KnownComfyPluginTitle =
     | "SaveAsScript"
     /** SaveVideoRGBA - https://github.com/yolain/SaveVideoRGBA */
     | "SaveVideoRGBA"
-    /** saya-comfy-couple-plus - https://github.com/alphaziod/saya-comfy-couple-plus */
-    | "saya-comfy-couple-plus"
+    /** Saya Couple - https://github.com/alphaziod/saya-studio-x-couple */
+    | "Saya Couple"
     /** Scene Composer for ComfyUI - https://github.com/834t/ComfyUI_834t_scene_composer */
     | "Scene Composer for ComfyUI"
     /** SceneWeaver - https://github.com/EnragedAntelope/comfyui-sceneweaver */
@@ -11374,6 +11426,8 @@ export type KnownComfyPluginTitle =
     | "SDXL Adherence"
     /** autoprompt - https://github.com/dagthomas/comfyui_dagthomas */
     | "SDXL Auto Prompter"
+    /** sdxl-pro-studio - https://github.com/kama0630-cmyk/ComfyUI-SDXL-Pro-Studio */
+    | "SDXL Pro Studio (Fast Preview, Polish & Fooocus Controls)"
     /** twri-styler - https://github.com/twri/sdxl_prompt_styler */
     | "SDXL Prompt Styler"
     /** wolfden-styler - https://github.com/wolfden/ComfyUi_PromptStylers */
@@ -11398,10 +11452,16 @@ export type KnownComfyPluginTitle =
     | "Seb Nodes"
     /** seecoder - https://github.com/BlenderNeko/ComfyUI_SeeCoder */
     | "SeeCoder [WIP]"
+    /** ace-seedance - https://github.com/AceDataCloud/SeedanceComfyUI */
+    | "Seedance"
     /** Seedance 2.0 (Sjinn.ai) - https://github.com/steptonite/seedance2-sjinn-comfyui */
     | "Seedance 2.0 (Sjinn.ai)"
     /** seedance2-comfyui-byteplus - https://github.com/nnnnkatsu/seedance2-comfyui-byteplus */
     | "Seedance 2.0 BytePlus"
+    /** seedance-comfyui - https://github.com/haryai-com/seedance-comfyui */
+    | "Seedance 2.5 (HaryAI)"
+    /** seedream - https://github.com/AceDataCloud/SeedreamComfyUI */
+    | "Seedream"
     /** Seedream Image Generate ComfyUI Node - https://github.com/dzy1128/Seedream-Image-Generate-ComfyUI */
     | "Seedream Image Generate ComfyUI Node"
     /** Seedream Official Input - https://github.com/NoNameFaces/ComfyUI-SeedreamOfficialInput */
@@ -11637,7 +11697,7 @@ export type KnownComfyPluginTitle =
     /** Subworkflow (reusable workflows) - https://github.com/eniewold/ComfyUI-Subworkflow */
     | "Subworkflow (reusable workflows)"
     /** ace-suno - https://github.com/AceDataCloud/SunoComfyUI */
-    | "Suno by Ace Data Cloud"
+    | "Suno"
     /** comfyui_sun_nodes - https://github.com/upseem/comfyui_sun_nodes */
     | "SunxAI Custom Nodes for ComfyUI"
     /** Super Loader - https://github.com/markuryy/ComfyUI-SuperLoader */
@@ -11656,6 +11716,8 @@ export type KnownComfyPluginTitle =
     | "SweepKit"
     /** sweet-tea-nodes - https://github.com/tea-time-labs/sweet-tea-nodes */
     | "sweet-tea-nodes"
+    /** synctile-h3 - https://github.com/alaintural/synctile-h3 */
+    | "SyncTile for MiniMax H3"
     /** SynVow-Comfyui-Nanoapi - https://github.com/AJbeckliy/SynVow-Comfyui-Nanoapi */
     | "SynVow-Comfyui-Nanoapi"
     /** syrian - https://github.com/taabata/Comfy_Syrian_Falcon_Nodes */
@@ -11750,6 +11812,8 @@ export type KnownComfyPluginTitle =
     | "tkNodes"
     /** comfyui_together_vision - https://github.com/theshubzworld/ComfyUI-TogetherVision */
     | "Together Vision Node"
+    /** Torch Legacy - https://github.com/daniel-ang/ComfyUI-Torch-Legacy */
+    | "Torch Legacy"
     /** torchvulkan-comfyui-node - https://github.com/softcookiepp/torchvulkan-comfyui-node */
     | "torchvulkan-comfyui-node"
     /** Touch screen gesture support - https://github.com/Iemand005/ComfyUI-Touch-Gestures */
@@ -11778,8 +11842,6 @@ export type KnownComfyPluginTitle =
     | "TryOff Anyone"
     /** TT_TextTools - https://github.com/zzubnik/TT_TextTools */
     | "TT_TextTools"
-    /** ttools - https://github.com/toxicwind/ComfyUI-TTools */
-    | "TTools for ComfyUI"
     /** TTP_Comfyui_FramePack_SE - https://github.com/TTPlanetPig/TTP_Comfyui_FramePack_SE */
     | "TTP_Comfyui_FramePack_SE"
     /** TTS Audio Suite - https://github.com/diodiogod/TTS-Audio-Suite */
@@ -11812,6 +11874,8 @@ export type KnownComfyPluginTitle =
     | "UltimateSDUpscale"
     /** ULTools for ComfyUI - https://github.com/jkrauss82/ultools-comfyui */
     | "ULTools for ComfyUI"
+    /** Ultra Qwen Image Editor + PiD - https://github.com/Yamoon-jjang/comfyui-Ultra-Qwen-Image-Editor */
+    | "Ultra Qwen Image Editor + PiD"
     /** Unbake - https://github.com/syugoji/ComfyUI-Unbake */
     | "Unbake"
     /** uncond-zero - https://github.com/Extraltodeus/Uncond-Zero-for-ComfyUI */
@@ -11868,6 +11932,8 @@ export type KnownComfyPluginTitle =
     | "VAE Decode Switch for ComfyUI"
     /** Vaja TextToSpeech Node for ComfyUI - https://github.com/bablueza/ComfyUI-Vaja-Ai4thai */
     | "Vaja TextToSpeech Node for ComfyUI"
+    /** ValiTools - https://github.com/vangel76/comfyui-ValiTools */
+    | "ValiTools"
     /** valyda-protocol - https://github.com/RebellionPictures/Valyda-Protocol */
     | "VALYDA Protocol"
     /** Vantage Long Wan Video - https://github.com/vantagewithai/VantageLongWanVideo */
@@ -11892,6 +11958,8 @@ export type KnownComfyPluginTitle =
     | "Vectorizer API"
     /** VEnhancer ComfyUI Extension - https://github.com/VikramxD/VEnhancer-ComfyUI-Wrapper */
     | "VEnhancer ComfyUI Extension"
+    /** veo - https://github.com/AceDataCloud/VeoComfyUI */
+    | "Veo"
     /** VFX Naming Convention - https://github.com/vctrprzvfx/ComfyUI-VFX-Naming */
     | "VFX Naming Convention"
     /** vibevoice-comfyui - https://github.com/Enemyx-net/VibeVoice-ComfyUI */
@@ -11948,6 +12016,10 @@ export type KnownComfyPluginTitle =
     | "Vsaan212-workflow-utilities"
     /** walkyrie - https://github.com/kpsss34/walkyrie */
     | "walkyrie"
+    /** wan - https://github.com/AceDataCloud/WanComfyUI */
+    | "Wan"
+    /** wan22-5b-video-studio - https://github.com/kama0630-cmyk/ComfyUI-Wan22-5B-Video-Studio */
+    | "Wan 2.2 5B Video Studio (Auto-Ratio TI2V, FunControl & 3-Stage Polish)"
     /** Wan Camera Advanced - https://github.com/thepororo/ComfyUI-WanCameraAdvanced */
     | "Wan Camera Advanced"
     /** Wan Vace Auto Joiner - https://github.com/Rhovanx/wan_vace_auto_joiner */
@@ -11958,8 +12030,6 @@ export type KnownComfyPluginTitle =
     | "Wan22FirstLastFrameToVideoLatent for ComfyUI"
     /** Wan27 - https://github.com/NotUsingGithub/ComfyUI-Wan27 */
     | "Wan27"
-    /** WanAnimatePreprocess Track - https://github.com/Herony82/ComfyUI-WanAnimatePreprocess-track */
-    | "WanAnimatePreprocess Track"
     /** Wangz_camera_prompt_studio - https://github.com/wjs0502m-design/Wangz_camera_prompt_studio */
     | "Wangz_camera_prompt_studio"
     /** WanImageToVideoTiledVAE for ComfyUI - https://github.com/stduhpf/ComfyUI--WanImageToVideoTiled */
@@ -12082,6 +12152,8 @@ export type KnownComfyPluginTitle =
     | "z-a1111-sd-webui-DanTagGen"
     /** z-fuse - https://github.com/destinyfaux/Z-Fuse */
     | "Z-FUSE: Surgical LoRA Orchestrator"
+    /** z-image-pro-studio - https://github.com/kama0630-cmyk/ComfyUI-Z-Image-Pro-Studio */
+    | "Z-Image Pro Studio (Fast Preview, Polish & Detail Daemon)"
     /** Zenkai-POML for ComfyUI - https://github.com/MushroomFleet/ComfyUI-DJZ-POML */
     | "Zenkai-POML for ComfyUI"
     /** zer0-comfy-utils - https://github.com/zer0thgear/zer0-comfy-utils */
@@ -12108,3 +12180,5 @@ export type KnownComfyPluginTitle =
     | "ZSuite"
     /** ZZXYWQ - https://github.com/ZZXYWQ/ComfyUI-ZZXYWQ */
     | "ZZX Nodes"
+
+

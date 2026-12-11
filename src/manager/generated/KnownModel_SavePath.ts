@@ -7,7 +7,7 @@ export type KnownModel_SavePath =
     | "deepbump"                                         // x   1
     | "face_restore"                                     // x   3
     | "checkpoints/SVD"                                  // x   2
-    | "checkpoints/zero123"                              // x   5
+    | "checkpoints/zero123"                              // x   4
     | "embeddings/SD1.5"                                 // x   4
     | "checkpoints/Stable-Cascade"                       // x   2
     | "vae/Stable-Cascade"                               // x   2
@@ -45,7 +45,8 @@ export type KnownModel_SavePath =
     | "clip_vision"                                      // x   7
     | "controlnet/1.5"                                   // x  17
     | "gligen/SD1.5"                                     // x   1
-    | "sams"                                             // x  12
+    | "sams"                                             // x  15
+    | "checkpoints"                                      // x   1
     | "seecoders"                                        // x   3
     | "ultralytics/bbox"                                 // x   8
     | "ultralytics/segm"                                 // x  10
@@ -114,7 +115,7 @@ export type KnownModel_SavePath =
     | "diffusion_models/kolors"                          // x   2
     | "LLM"                                              // x   3
     | "pulid"                                            // x   2
-    | "MoGe"                                             // x   2
+    | "MoGe"                                             // x   1
     | "checkpoints/LTXV"                                 // x  11
     | "xlabs/controlnets"                                // x   3
     | "xlabs/loras"                                      // x   3
@@ -142,150 +143,152 @@ export type KnownModel_SavePath =
     | "loras/qwen-image-lightning"                       // x   9
     | "loras/qwen-image-edit-lightning"                  // x   8
     | "controlnet/qwen-image/instantx"                   // x   2
-    | "custom_nodes/ComfyUI-BRIA_AI-RMBG/RMBG-1.4" // x   1
+    | "custom_nodes/ComfyUI-BRIA_AI-RMBG/RMBG-1.4"       // x   1
 
 export const knownModel_SavePath: KnownModel_SavePath[] = [
-   'vae_approx', // x   8
-   'default', // x  20
-   'upscale_models/ldsr', // x   1
-   'checkpoints/upscale', // x   1
-   'deepbump', // x   1
-   'face_restore', // x   3
-   'checkpoints/SVD', // x   2
-   'checkpoints/zero123', // x   5
-   'embeddings/SD1.5', // x   4
-   'checkpoints/Stable-Cascade', // x   2
-   'vae/Stable-Cascade', // x   2
-   'diffusion_models/Stable-Cascade', // x   8
-   'text_encoders/Stable-Cascade', // x   1
-   'checkpoints/SDXL-TURBO', // x   2
-   'checkpoints/SDXL', // x   4
-   'diffusion_models/xl-inpaint-0.1', // x   2
-   'loras/SDXL', // x   1
-   'loras/SDXL-Lightning', // x   3
-   'loras/DMD2', // x   2
-   'loras/HyperSD/FLUX.1', // x   2
-   'loras/HyperSD/SD15', // x   6
-   'loras/HyperSD/SDXL', // x   6
-   'loras/HyperSD/SD3', // x   3
-   'text_encoders/t5', // x  16
-   'diffusion_models/cosmos-1.0', // x   4
-   'text_encoders/t5-base', // x   1
-   'checkpoints/SD1.5', // x   4
-   'checkpoints/SD2.1', // x   5
-   'vae/SDXL', // x   1
-   'vae/SD1.5', // x   2
-   'vae/SD2.1', // x   1
-   'vae/SD1.5/openai_consistency_decoder', // x   1
-   'loras/SD1.5/lcm', // x   1
-   'loras/SSD-1B/lcm', // x   1
-   'loras/SDXL/lcm', // x   1
-   'checkpoints/segmind-vega', // x   1
-   'loras/segmind-vega', // x   1
-   'loras/SD2.1', // x   1
-   'loras/SD1.5', // x   1
-   'controlnet/SD1.5', // x   9
-   'controlnet/SDXL', // x  35
-   'controlnet/SDXL/TemporalNet1XL', // x   1
-   'clip_vision', // x   7
-   'controlnet/1.5', // x  17
-   'gligen/SD1.5', // x   1
-   'sams', // x  12
-   'seecoders', // x   3
-   'ultralytics/bbox', // x   8
-   'ultralytics/segm', // x  10
-   'AnimateDiff', // x   2
-   'animatediff_models', // x  12
-   'animatediff_motion_lora', // x   8
-   'controlnet/SD1.5/animatediff', // x   2
-   'loras/SD1.5/animatediff', // x   1
-   'checkpoints/motionctrl', // x   1
-   'ipadapter', // x  24
-   'loras/ipadapter', // x   5
-   'facerestore_models', // x   4
-   'facedetection', // x   2
-   'photomaker', // x   2
-   'insightface/models/antelopev2', // x   5
-   'instantid', // x   1
-   'controlnet/instantid', // x   1
-   'instance_models/fuser_models', // x   1
-   'instance_models/positionnet_models', // x   1
-   'instance_models/scaleu_models', // x   1
-   'insightface/models/buffalo_l', // x   5
-   'blip', // x   1
-   'groundingdino', // x   2
-   'checkpoints/dynamicrafter', // x   2
-   'checkpoints/depthfm', // x   2
-   'checkpoints/SUPIR', // x   4
-   'rams', // x   3
-   'instantid/SDXL', // x   1
-   'controlnet/SDXL/instantid', // x   1
-   'insightface/models', // x   1
-   'diffusion_models/IC-Light', // x   3
-   'RGT/RGT', // x   3
-   'RGT/RGT_S', // x   3
-   'controlnet/FLUX.1/InstantX-FLUX1-Dev-Union', // x   1
-   'ipadapter-flux', // x   1
-   'controlnet/FLUX.1/Shakker-Labs-ControlNet-Union-Pro', // x   1
-   'controlnet/FLUX.1', // x   1
-   'controlnet/FLUX.1/jasperai-dev-Upscaler', // x   1
-   'controlnet/FLUX.1/jasperai-dev-Depth', // x   1
-   'controlnet/FLUX.1/jasperai-dev-Surface-Normals', // x   1
-   'controlnet/SDXL/controlnet-union-sdxl-1.0', // x   2
-   'controlnet/SDXL/controlnet-scribble-sdxl-1.0', // x   1
-   'controlnet/SDXL/controlnet-canny-sdxl-1.0', // x   1
-   'controlnet/SDXL/controlnet-openpose-sdxl-1.0', // x   2
-   'controlnet/SDXL/controlnet-scribble-sdxl-1.0-anime', // x   1
-   'controlnet/SDXL/controlnet-depth-sdxl-1.0', // x   1
-   'controlnet/SDXL/controlnet-tile-sdxl-1.0', // x   1
-   'controlnet/SD3/InstantX-Controlnet-Canny', // x   1
-   'controlnet/SD3/InstantX-Controlnet-Pose', // x   1
-   'controlnet/SD3/InstantX-Controlnet-Tile', // x   1
-   'controlnet/SD3.5', // x   3
-   'checkpoints/ToonCrafter', // x   1
-   'depthanything', // x   6
-   'checkpoints/PixArt-Sigma', // x   1
-   'diffusion_models/PixArt-Sigma', // x   2
-   'diffusion_models/PixArt-Alpha', // x   1
-   'checkpoints/hunyuan_dit_comfyui', // x   3
-   'diffusion_models/hunyuan_video', // x   2
-   'text_encoders', // x   7
-   'diffusion_models/FLUX1', // x  26
-   'vae/FLUX1', // x   1
-   'checkpoints/FLUX1', // x   2
-   'text_encoders/long_clip', // x   2
-   'depth/ml-depth-pro', // x   1
-   'diffusion_models', // x  12
-   'diffusion_models/kolors', // x   2
-   'LLM', // x   3
-   'pulid', // x   2
-   'MoGe', // x   2
-   'checkpoints/LTXV', // x  11
-   'xlabs/controlnets', // x   3
-   'xlabs/loras', // x   3
-   'xlabs/ipadapters', // x   1
-   'yolo_world', // x   2
-   'checkpoints/customnet', // x   2
-   'Janus-Pro', // x   2
-   'vae/kolors', // x   2
-   'diffusion_models/Wan2.1', // x  14
-   'vae', // x   4
-   'diffusion_models/Wan2.2', // x   9
-   'diffusers/lllyasviel', // x   1
-   'checkpoints/LTX-2', // x   4
-   'loras', // x   8
-   'loras/LTX-2', // x  11
-   'checkpoints/LTX-2.3', // x   5
-   'loras/ltxv/ltx2', // x  13
-   'latent_upscale_models', // x   5
-   'model_patches', // x   1
-   'diffusion_models/LBM', // x   1
-   'vae/qwen-image', // x   1
-   'text_encoders/qwen', // x   2
-   'diffusion_models/qwen-image', // x   2
-   'diffusion_models/qwen-image-edit', // x   4
-   'loras/qwen-image-lightning', // x   9
-   'loras/qwen-image-edit-lightning', // x   8
-   'controlnet/qwen-image/instantx', // x   2
-   'custom_nodes/ComfyUI-BRIA_AI-RMBG/RMBG-1.4', // x   1
+    "vae_approx"                                      ,  // x   8
+    "default"                                         ,  // x  20
+    "upscale_models/ldsr"                             ,  // x   1
+    "checkpoints/upscale"                             ,  // x   1
+    "deepbump"                                        ,  // x   1
+    "face_restore"                                    ,  // x   3
+    "checkpoints/SVD"                                 ,  // x   2
+    "checkpoints/zero123"                             ,  // x   4
+    "embeddings/SD1.5"                                ,  // x   4
+    "checkpoints/Stable-Cascade"                      ,  // x   2
+    "vae/Stable-Cascade"                              ,  // x   2
+    "diffusion_models/Stable-Cascade"                 ,  // x   8
+    "text_encoders/Stable-Cascade"                    ,  // x   1
+    "checkpoints/SDXL-TURBO"                          ,  // x   2
+    "checkpoints/SDXL"                                ,  // x   4
+    "diffusion_models/xl-inpaint-0.1"                 ,  // x   2
+    "loras/SDXL"                                      ,  // x   1
+    "loras/SDXL-Lightning"                            ,  // x   3
+    "loras/DMD2"                                      ,  // x   2
+    "loras/HyperSD/FLUX.1"                            ,  // x   2
+    "loras/HyperSD/SD15"                              ,  // x   6
+    "loras/HyperSD/SDXL"                              ,  // x   6
+    "loras/HyperSD/SD3"                               ,  // x   3
+    "text_encoders/t5"                                ,  // x  16
+    "diffusion_models/cosmos-1.0"                     ,  // x   4
+    "text_encoders/t5-base"                           ,  // x   1
+    "checkpoints/SD1.5"                               ,  // x   4
+    "checkpoints/SD2.1"                               ,  // x   5
+    "vae/SDXL"                                        ,  // x   1
+    "vae/SD1.5"                                       ,  // x   2
+    "vae/SD2.1"                                       ,  // x   1
+    "vae/SD1.5/openai_consistency_decoder"            ,  // x   1
+    "loras/SD1.5/lcm"                                 ,  // x   1
+    "loras/SSD-1B/lcm"                                ,  // x   1
+    "loras/SDXL/lcm"                                  ,  // x   1
+    "checkpoints/segmind-vega"                        ,  // x   1
+    "loras/segmind-vega"                              ,  // x   1
+    "loras/SD2.1"                                     ,  // x   1
+    "loras/SD1.5"                                     ,  // x   1
+    "controlnet/SD1.5"                                ,  // x   9
+    "controlnet/SDXL"                                 ,  // x  35
+    "controlnet/SDXL/TemporalNet1XL"                  ,  // x   1
+    "clip_vision"                                     ,  // x   7
+    "controlnet/1.5"                                  ,  // x  17
+    "gligen/SD1.5"                                    ,  // x   1
+    "sams"                                            ,  // x  15
+    "checkpoints"                                     ,  // x   1
+    "seecoders"                                       ,  // x   3
+    "ultralytics/bbox"                                ,  // x   8
+    "ultralytics/segm"                                ,  // x  10
+    "AnimateDiff"                                     ,  // x   2
+    "animatediff_models"                              ,  // x  12
+    "animatediff_motion_lora"                         ,  // x   8
+    "controlnet/SD1.5/animatediff"                    ,  // x   2
+    "loras/SD1.5/animatediff"                         ,  // x   1
+    "checkpoints/motionctrl"                          ,  // x   1
+    "ipadapter"                                       ,  // x  24
+    "loras/ipadapter"                                 ,  // x   5
+    "facerestore_models"                              ,  // x   4
+    "facedetection"                                   ,  // x   2
+    "photomaker"                                      ,  // x   2
+    "insightface/models/antelopev2"                   ,  // x   5
+    "instantid"                                       ,  // x   1
+    "controlnet/instantid"                            ,  // x   1
+    "instance_models/fuser_models"                    ,  // x   1
+    "instance_models/positionnet_models"              ,  // x   1
+    "instance_models/scaleu_models"                   ,  // x   1
+    "insightface/models/buffalo_l"                    ,  // x   5
+    "blip"                                            ,  // x   1
+    "groundingdino"                                   ,  // x   2
+    "checkpoints/dynamicrafter"                       ,  // x   2
+    "checkpoints/depthfm"                             ,  // x   2
+    "checkpoints/SUPIR"                               ,  // x   4
+    "rams"                                            ,  // x   3
+    "instantid/SDXL"                                  ,  // x   1
+    "controlnet/SDXL/instantid"                       ,  // x   1
+    "insightface/models"                              ,  // x   1
+    "diffusion_models/IC-Light"                       ,  // x   3
+    "RGT/RGT"                                         ,  // x   3
+    "RGT/RGT_S"                                       ,  // x   3
+    "controlnet/FLUX.1/InstantX-FLUX1-Dev-Union"      ,  // x   1
+    "ipadapter-flux"                                  ,  // x   1
+    "controlnet/FLUX.1/Shakker-Labs-ControlNet-Union-Pro",  // x   1
+    "controlnet/FLUX.1"                               ,  // x   1
+    "controlnet/FLUX.1/jasperai-dev-Upscaler"         ,  // x   1
+    "controlnet/FLUX.1/jasperai-dev-Depth"            ,  // x   1
+    "controlnet/FLUX.1/jasperai-dev-Surface-Normals"  ,  // x   1
+    "controlnet/SDXL/controlnet-union-sdxl-1.0"       ,  // x   2
+    "controlnet/SDXL/controlnet-scribble-sdxl-1.0"    ,  // x   1
+    "controlnet/SDXL/controlnet-canny-sdxl-1.0"       ,  // x   1
+    "controlnet/SDXL/controlnet-openpose-sdxl-1.0"    ,  // x   2
+    "controlnet/SDXL/controlnet-scribble-sdxl-1.0-anime",  // x   1
+    "controlnet/SDXL/controlnet-depth-sdxl-1.0"       ,  // x   1
+    "controlnet/SDXL/controlnet-tile-sdxl-1.0"        ,  // x   1
+    "controlnet/SD3/InstantX-Controlnet-Canny"        ,  // x   1
+    "controlnet/SD3/InstantX-Controlnet-Pose"         ,  // x   1
+    "controlnet/SD3/InstantX-Controlnet-Tile"         ,  // x   1
+    "controlnet/SD3.5"                                ,  // x   3
+    "checkpoints/ToonCrafter"                         ,  // x   1
+    "depthanything"                                   ,  // x   6
+    "checkpoints/PixArt-Sigma"                        ,  // x   1
+    "diffusion_models/PixArt-Sigma"                   ,  // x   2
+    "diffusion_models/PixArt-Alpha"                   ,  // x   1
+    "checkpoints/hunyuan_dit_comfyui"                 ,  // x   3
+    "diffusion_models/hunyuan_video"                  ,  // x   2
+    "text_encoders"                                   ,  // x   7
+    "diffusion_models/FLUX1"                          ,  // x  26
+    "vae/FLUX1"                                       ,  // x   1
+    "checkpoints/FLUX1"                               ,  // x   2
+    "text_encoders/long_clip"                         ,  // x   2
+    "depth/ml-depth-pro"                              ,  // x   1
+    "diffusion_models"                                ,  // x  12
+    "diffusion_models/kolors"                         ,  // x   2
+    "LLM"                                             ,  // x   3
+    "pulid"                                           ,  // x   2
+    "MoGe"                                            ,  // x   1
+    "checkpoints/LTXV"                                ,  // x  11
+    "xlabs/controlnets"                               ,  // x   3
+    "xlabs/loras"                                     ,  // x   3
+    "xlabs/ipadapters"                                ,  // x   1
+    "yolo_world"                                      ,  // x   2
+    "checkpoints/customnet"                           ,  // x   2
+    "Janus-Pro"                                       ,  // x   2
+    "vae/kolors"                                      ,  // x   2
+    "diffusion_models/Wan2.1"                         ,  // x  14
+    "vae"                                             ,  // x   4
+    "diffusion_models/Wan2.2"                         ,  // x   9
+    "diffusers/lllyasviel"                            ,  // x   1
+    "checkpoints/LTX-2"                               ,  // x   4
+    "loras"                                           ,  // x   8
+    "loras/LTX-2"                                     ,  // x  11
+    "checkpoints/LTX-2.3"                             ,  // x   5
+    "loras/ltxv/ltx2"                                 ,  // x  13
+    "latent_upscale_models"                           ,  // x   5
+    "model_patches"                                   ,  // x   1
+    "diffusion_models/LBM"                            ,  // x   1
+    "vae/qwen-image"                                  ,  // x   1
+    "text_encoders/qwen"                              ,  // x   2
+    "diffusion_models/qwen-image"                     ,  // x   2
+    "diffusion_models/qwen-image-edit"                ,  // x   4
+    "loras/qwen-image-lightning"                      ,  // x   9
+    "loras/qwen-image-edit-lightning"                 ,  // x   8
+    "controlnet/qwen-image/instantx"                  ,  // x   2
+    "custom_nodes/ComfyUI-BRIA_AI-RMBG/RMBG-1.4"      ,  // x   1
 ]
+

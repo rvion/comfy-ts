@@ -8,7 +8,7 @@ export type KnownModel_Base =
     | "deepbump"           // x   1
     | "face_restore"       // x   3
     | "SVD"                // x   2
-    | "zero123"            // x   5
+    | "zero123"            // x   4
     | "SD1.5"              // x  68
     | "Stable Cascade"     // x  13
     | "t5"                 // x  16
@@ -23,7 +23,7 @@ export type KnownModel_Base =
     | "ViT-G"              // x   2
     | "ViT-L"              // x   2
     | "ViT-H"              // x   1
-    | "SAM"                // x  12
+    | "SAM"                // x  16
     | "SEECODER"           // x   3
     | "Ultralytics"        // x  16
     | "MotionCtrl"         // x   1
@@ -52,7 +52,7 @@ export type KnownModel_Base =
     | "depth-pro"          // x   1
     | "lotus"              // x   7
     | "ChatGLM3"           // x   3
-    | "MoGe"               // x   2
+    | "MoGe"               // x   1
     | "LTX-Video"          // x  16
     | "efficient_sam"      // x   2
     | "CustomNet"          // x   2
@@ -69,7 +69,7 @@ export type KnownModel_Base =
     | "Qwen-Image"         // x  14
     | "Qwen-2.5-VL"        // x   2
     | "Qwen-Image-Edit"    // x  12
-    | "yolov8" // x   2
+    | "yolov8"             // x   2
 
 // prettier-ignore
 export const knownModel_Base: KnownModel_Base[] = [
@@ -81,7 +81,7 @@ export const knownModel_Base: KnownModel_Base[] = [
     "deepbump"          ,  // x   1
     "face_restore"      ,  // x   3
     "SVD"               ,  // x   2
-    "zero123"           ,  // x   5
+    "zero123"           ,  // x   4
     "SD1.5"             ,  // x  68
     "Stable Cascade"    ,  // x  13
     "t5"                ,  // x  16
@@ -96,7 +96,7 @@ export const knownModel_Base: KnownModel_Base[] = [
     "ViT-G"             ,  // x   2
     "ViT-L"             ,  // x   2
     "ViT-H"             ,  // x   1
-    "SAM"               ,  // x  12
+    "SAM"               ,  // x  16
     "SEECODER"          ,  // x   3
     "Ultralytics"       ,  // x  16
     "MotionCtrl"        ,  // x   1
@@ -125,7 +125,7 @@ export const knownModel_Base: KnownModel_Base[] = [
     "depth-pro"         ,  // x   1
     "lotus"             ,  // x   7
     "ChatGLM3"          ,  // x   3
-    "MoGe"              ,  // x   2
+    "MoGe"              ,  // x   1
     "LTX-Video"         ,  // x  16
     "efficient_sam"     ,  // x   2
     "CustomNet"         ,  // x   2
@@ -144,3 +144,4 @@ export const knownModel_Base: KnownModel_Base[] = [
     "Qwen-Image-Edit"   ,  // x  12
     "yolov8"            ,  // x   2
 ]
+
