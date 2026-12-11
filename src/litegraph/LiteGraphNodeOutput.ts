@@ -7,7 +7,7 @@ export type LiteGraphNodeOutput = {
    name: string
    type: string // 'CONDITIONING'
    links?: LiteGraphLinkID[] | null // unconnected outputs may omit the key
-   shape?: number // '2D'
+   shape?: number | null // '2D'; the Pruna api templates write null
    slot_index?: LiteGraphSlotIndex | null // the official fibo2 templates write null
 }
 
@@ -15,7 +15,7 @@ export const LiteGraphNodeOutput_ark = type({
    name: 'string',
    type: 'string',
    'links?': LiteGraphLinkID_.array().or(type.null),
-   'shape?': 'number',
+   'shape?': 'number | null',
    'slot_index?': LiteGraphSlotIndex_.or(type.null),
 })
 

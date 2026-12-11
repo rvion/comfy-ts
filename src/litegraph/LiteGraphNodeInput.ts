@@ -6,7 +6,7 @@ export type LiteGraphNodeInput = {
    name: string //                  | 'clip'
    type: string //                  | 'CLIP'
    link?: LiteGraphLinkID | null // | 5 (widget-backed inputs omit the key)
-   shape?: number //                | 7
+   shape?: number | null //         | 7 (null in the Pruna api templates)
    label?: string | null //         | 'select' (null in the official fibo2 templates)
    widget?: {
       name: string //               | 'select'
@@ -18,7 +18,7 @@ export const LiteGraphNodeInput_ark = type({
    name: 'string',
    type: 'string',
    'link?': LiteGraphLinkID_.or(type.null),
-   'shape?': 'number',
+   'shape?': 'number | null',
    'label?': type.string.or(type.null),
    'widget?': type({
       name: 'string',
