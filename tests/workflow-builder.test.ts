@@ -1165,3 +1165,31 @@ describe('activeWhen', () => {
       expect(() => make({ model: ['b'] })).not.toThrow()
    })
 })
+
+describe('a node the host lacks', () => {
+   it('the build finishes and names every missing node with its host, and start() sends nothing', async () => {
+      const wf = host.workflow({ id: 'missing-nodes' })
+      const b = wf.builderBase
+      const img = b.EmptyLatentImage({ width: 64, height: 64, batch_size: 1 })
+      const missingA = b['easy-use.easy imageScaleDownBy']
+      const missingB = b['zq.NotInstalled']
+      expect(typeof missingA).toBe('function')
+      if (typeof missingA !== 'function' || typeof missingB !== 'function') return
+      const small = missingA({ images: img, scale_by: 0.5 })
+      missingB({})
+      // a known node consumes the missing one: the link takes its first output
+      b.VAEDecode({ samples: small, vae: b.VAELoader({ vae_name: 'vae.safetensors' }) })
+      const titles = wf.problems.map((p) => p.title)
+      expect(titles.some((t) => t.includes('"easy-use.easy imageScaleDownBy" on host \'test-host\''))).toBe(true)
+      expect(titles.some((t) => t.includes('"zq.NotInstalled"'))).toBe(true)
+      await expect(wf.start()).rejects.toThrow(/host 'test-host' has no node "easy-use.easy imageScaleDownBy", "zq.NotInstalled".*Nothing was sent/)
+   })
+
+   it('keys JS probes stay undefined, so a builder can be awaited and matched', async () => {
+      const b = host.workflow({ id: 'probes' }).builderBase
+      for (const key of ['then', 'toJSON', 'asymmetricMatch', 'nodeType', '$$typeof', '@@__IMMUTABLE_ITERABLE__@@'])
+         expect(Reflect.has(b, key) || Reflect.get(b, key) !== undefined).toBe(false)
+      expect(Reflect.get(b, Symbol.iterator) === undefined).toBe(true)
+      expect(await Promise.resolve(b)).toBe(b)
+   })
+})

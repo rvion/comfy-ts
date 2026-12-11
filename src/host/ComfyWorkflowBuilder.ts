@@ -12,6 +12,11 @@ import type { ComfyApiNodeJson } from 'src/sdk-generator/comfy-api-json.ts'
 export interface ComfyWorkflowBuilder {
    [nodeName: string]: unknown
 }
+
+/** keys JS machinery probes on any object (await, JSON, test matchers, React, immutable): never a node */
+const PROBED_KEYS: ReadonlySet<string> = new Set(['then', 'toJSON', 'asymmetricMatch', 'nodeType'])
+const isProbedKey = (key: string): boolean => PROBED_KEYS.has(key) || key.startsWith('$') || key.startsWith('@')
+
 export class ComfyWorkflowBuilder {
    constructor(public graph: ComfyWorkflow) {
       const schema = graph.host.schema
@@ -19,14 +24,7 @@ export class ComfyWorkflowBuilder {
       for (const node of schema.nodes) {
          try {
             Object.defineProperty(this, node.nodeKey, {
-               value: (inputs: ComfyApiNodeJson['inputs'], meta?: ComfyNodeMetadata) => {
-                  const uidString = this.___allocateNodeUID(meta)
-                  const nodePayload: ComfyApiNodeJson = {
-                     class_type: node.nameInComfy,
-                     inputs,
-                  }
-                  return new ComfyNode(graph, uidString, nodePayload, meta ?? {})
-               },
+               value: this.___factory(node.nameInComfy),
             })
          } catch (e) {
             console.log(e)
@@ -36,6 +34,23 @@ export class ComfyWorkflowBuilder {
             console.log(`prev`, JSON.stringify(prev?.nameInComfy), JSON.stringify(prev?.nodeKey))
             throw e
          }
+      }
+
+      // a node this host lacks: built through the unknown-node fallback, which names it in
+      // workflow.problems, instead of a bare "b[...] is not a function" (architecture.md item 4)
+      return new Proxy(this, {
+         get: (target, key, receiver) => {
+            if (typeof key !== 'string' || key in target || isProbedKey(key)) return Reflect.get(target, key, receiver)
+            return this.___factory(key)
+         },
+      })
+   }
+
+   private ___factory(classType: string) {
+      return (inputs: ComfyApiNodeJson['inputs'], meta?: ComfyNodeMetadata): ComfyNode => {
+         const uidString = this.___allocateNodeUID(meta)
+         const nodePayload: ComfyApiNodeJson = { class_type: classType, inputs }
+         return new ComfyNode(this.graph, uidString, nodePayload, meta ?? {})
       }
    }
 

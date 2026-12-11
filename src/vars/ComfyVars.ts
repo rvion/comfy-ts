@@ -1028,8 +1028,9 @@ export abstract class MediaVar extends ComfyVar<string> {
     * build names the file by its hash and uploads nothing */
    protected async loadVia(wf: ComfyWorkflow<string>): Promise<unknown> {
       const loader = MEDIA_LOADERS[this.kind]
+      // the schema, not the builder: the builder answers every key (a missing node becomes a problem)
       const factory = wf.builderBase[loader.node]
-      if (factory == null)
+      if (wf.host.schema.nodesByNameInComfy[loader.node] == null || factory == null)
          throw new Error(
             `host '${wf.host.data.id}' has no ${loader.node} node: ${this.kind} var '${this.name ?? '?'}' cannot load`,
          )

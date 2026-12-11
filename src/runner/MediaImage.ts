@@ -119,7 +119,10 @@ export class MediaImage {
       workflow: ComfyWorkflow<WID>,
    ): Promise<NodeOf<WID, 'LoadImage'>> => {
       const enumName = workflow.dry ? this.enumName : await this.uploadAndReturnEnumName(workflow.host)
-      const img = bang(workflow.builderBase.LoadImage, 'host has no LoadImage node')({ image: enumName })
+      // the schema, not the builder: the builder answers every key (a missing node becomes a problem)
+      const msg = `host '${workflow.host.data.id}' has no LoadImage node`
+      bang(workflow.host.schema.nodesByNameInComfy.LoadImage, msg)
+      const img = bang(workflow.builderBase.LoadImage, msg)({ image: enumName })
       // sanctioned cast: uploaded names are runtime-known; the node itself is the host's LoadImage
       return img as NodeOf<WID, 'LoadImage'>
    }
@@ -132,13 +135,9 @@ export class MediaImage {
       workflow: ComfyWorkflow<WID>,
    ): Promise<NodeOf<WID, 'LoadImageMask'>> => {
       const enumName = workflow.dry ? this.enumName : await this.uploadAndReturnEnumName(workflow.host)
-      const mask = bang(
-         workflow.builderBase.LoadImageMask,
-         'host has no LoadImageMask node',
-      )({
-         image: enumName,
-         channel,
-      })
+      const msg = `host '${workflow.host.data.id}' has no LoadImageMask node`
+      bang(workflow.host.schema.nodesByNameInComfy.LoadImageMask, msg)
+      const mask = bang(workflow.builderBase.LoadImageMask, msg)({ image: enumName, channel })
       // sanctioned cast: same as above
       return mask as NodeOf<WID, 'LoadImageMask'>
    }

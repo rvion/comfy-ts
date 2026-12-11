@@ -2,6 +2,8 @@ import { nanoid } from 'nanoid'
 import { describePromptRejection } from 'src/runner/describePromptRejection.ts'
 import { join } from 'pathe'
 import { InvalidPromptError } from 'src/errors/InvalidPromptError.ts'
+import { ComfyMissingNodesError } from 'src/errors/ComfyMissingNodesError.ts'
+import { renderHttpBase } from 'src/host/hostUrl.ts'
 import type { ComfyHost } from 'src/host/ComfyHost.ts'
 import { ComfyWorkflowBuilder } from 'src/host/ComfyWorkflowBuilder.ts'
 import { convertFlowToLiteGraphJSON } from 'src/litegraph/convertFlowToLiteGraphJSON.ts'
@@ -375,6 +377,14 @@ export class ComfyWorkflow<ID extends string = string> {
 
    /** send the workflow; returns the live execution (await `execution.done` yourself) */
    start = async (p: RunSettings = {}): Promise<ComfyExecution> => {
+      // ComfyUI rejects a prompt with an unknown class_type whole: refuse before anything leaves
+      const missing = this.nodes.filter((n) => n.isUnknownNode)
+      if (missing.length > 0)
+         throw new ComfyMissingNodesError(
+            this.host.data.id,
+            [...new Set(missing.map((n) => n.json.class_type))],
+            this.host.noAddress == null ? renderHttpBase(this.host.base) : '<its url>',
+         )
       // without a ws the prompt still RUNS on the host, but its messages route to a session
       // that is not ours, so `execution.done` never settles: a silent forever-hang, the one
       // failure mode with no error to read. DefinedWorkflow.run() connects for you

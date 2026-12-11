@@ -82,6 +82,11 @@ export class ComfyNode<
    }
 
    $schema: ComfyNodeSchema
+
+   /** the host lacks this node: it stands on the UnknownNodeXX fallback schema */
+   get isUnknownNode(): boolean {
+      return this.$schema.nameInComfy === ComfyDefaultNodeWhenUnknown_Name
+   }
    updatedAt: number = Date.now()
    json: ComfyApiNodeJson
 
@@ -145,7 +150,7 @@ export class ComfyNode<
       if (exactSchema == null) {
          // loud fallback: imported json referencing a node this host doesn't have
          graph.recordProblem(
-            `unknown node type "${jsonExt.class_type}" — schema fallback to ${ComfyDefaultNodeWhenUnknown_Name}; install the missing custom node on the host`,
+            `unknown node type "${jsonExt.class_type}" on host '${graph.host.data.id}' — schema fallback to ${ComfyDefaultNodeWhenUnknown_Name}; install the missing custom node on the host`,
          )
       }
       this.$schema = exactSchema ?? graph.schema.nodesByNameInComfy[ComfyDefaultNodeWhenUnknown_Name]!
@@ -231,7 +236,8 @@ export class ComfyNode<
          const value = this.serializeValue(nameInComfy, rawVal)
          inputs[nameInComfy] = value
       }
-      return { class_type: this.$schema.nameInComfy, inputs }
+      // a node the host lacks keeps the name it was asked for: the missing-node error names it
+      return { class_type: this.isUnknownNode ? promptExt.class_type : this.$schema.nameInComfy, inputs }
    }
 
    /** dynamic combo → the key plus ONLY the selected branch's dotted inputs, absent ones
@@ -509,6 +515,8 @@ export class ComfyNode<
       }
       if (value instanceof ComfyNodeOutput) return [value.node.uid, value.slotIx]
       if (value instanceof ComfyNode) {
+         // a node the host lacks has no typed slots: its first output, a graph start() refuses anyway
+         if (this.isUnknownNode || value.isUnknownNode) return [value.uid, 0]
          const expectedType = this._getExpectedTypeForField(field)
          const output = value._getOutputForTypeOrCrash(expectedType)
          return [value.uid, output.slotIx]
