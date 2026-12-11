@@ -380,3 +380,22 @@ describe('LOAD_3D: empty-config frontend widget (api_hunyuan3d_model2uv)', () =>
       expect(prompt['2']?.inputs['image']).toEqual(captured)
    })
 })
+
+describe('AUDIO_RECORD: empty-config frontend widget (breeze_tts2_tts)', () => {
+   // the frontend AUDIO_RECORD handler adds the audioUI DOM widget (the value) THEN a
+   // record button (ComfyUI_frontend src/extensions/core/uploadAudio.ts): run [value, btn]
+   const recordAudio = (widgets_values: unknown[]): RawNode => ({
+      id: 2,
+      type: 'RecordAudio',
+      mode: 0,
+      pos: [0, 0],
+      size: [350, 114],
+      inputs: [],
+      widgets_values,
+   })
+
+   it('RecordAudio reads its value from the head of the run, a never-recorded one included', () => {
+      expect(convert(doc(recordAudio(['', '']), []))['2']).toEqual({ class_type: 'RecordAudio', inputs: { audio: '' } })
+      expect(convert(doc(recordAudio(['take.wav', '']), []))['2']?.inputs['audio']).toBe('take.wav')
+   })
+})

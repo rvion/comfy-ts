@@ -66,13 +66,13 @@ const convertNodeToLiteGraphNode = (ctx: LiteGraphCtx, node: ComfyNode<any>): Li
       if (extra.widget === true) input.widget = { name }
       inputs.push(input)
    }
-   /** frontend button-widget values ride BEFORE the real value (LOAD_3D); the control_after_generate
-    * phantom AFTER it: the classifier's consumes covers prefix + value + control, config-driven
-    * (the 2024 INT-named-seed heuristic lives inside controlConsumes), so export and import can
-    * never disagree on the run length */
+   /** frontend button-widget values ride BEFORE the real value (LOAD_3D) or right after it
+    * (AUDIO_RECORD); the control_after_generate phantom last: the classifier's consumes covers
+    * prefix + value + suffix + control, config-driven (the 2024 INT-named-seed heuristic lives
+    * inside controlConsumes), so export and import can never disagree on the run length */
    const pushWidgetRun = (kind: Extract<InputWidgetKind, { kind: 'widget' }>, raw: unknown, opts: unknown): void => {
-      widgets_values.push(...kind.prefixValues, raw)
-      const phantoms = kind.consumes - 1 - kind.prefixValues.length
+      widgets_values.push(...kind.prefixValues, raw, ...kind.suffixValues)
+      const phantoms = kind.consumes - 1 - kind.prefixValues.length - kind.suffixValues.length
       for (let i = 0; i < phantoms; i++) widgets_values.push(controlMode(opts))
    }
    /** one input, the way the editor saves it: a widget writes its run (a linked one too, with

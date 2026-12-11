@@ -24,6 +24,8 @@ export type InputWidgetKind =
          * alignment. Empty for every config-signalled widget.
          */
         prefixValues: readonly unknown[]
+        /** serialized values the frontend addWidget()s AFTER the real value (AUDIO_RECORD's record button), before any control phantom */
+        suffixValues: readonly unknown[]
      }
    | { kind: 'dynamic-combo'; options: DynamicComboOption[]; defaultKey: string }
    | { kind: 'dynamic-container'; instanceNames: string[]; requiredCount: number }
@@ -147,9 +149,20 @@ export const containerInstanceSlotType = (opts: unknown): string | null => {
  * THEN creates the scene widget, so the serialized run is
  * [btn, btn, btn, value] with the real value LAST. Lax domain: '' in saved
  * files, an {image, mask, normal, camera_info, …} dict at queue time.
+ *
+ * AUDIO_RECORD (ComfyUI_frontend src/extensions/core/uploadAudio.ts, verified
+ * 2026-12-11): the AUDIO_RECORD custom widget handler runs
+ *   node.addDOMWidget(inputName, 'audioUI', audio, …)   // the value
+ *   recordWidget = node.addWidget('button', inputName, '', …)
+ * so the serialized run is [value, btn] with the button AFTER the value. Lax
+ * domain: '' when nothing was recorded, the uploaded file name at queue time.
  */
-const EMPTY_CONFIG_FRONTEND_WIDGETS: Record<string, { prefixValues: readonly unknown[] }> = {
-   LOAD_3D: { prefixValues: ['upload3dmodel', 'uploadExtraResources', 'clear'] },
+const EMPTY_CONFIG_FRONTEND_WIDGETS: Record<
+   string,
+   { prefixValues: readonly unknown[]; suffixValues: readonly unknown[] }
+> = {
+   LOAD_3D: { prefixValues: ['upload3dmodel', 'uploadExtraResources', 'clear'], suffixValues: [] },
+   AUDIO_RECORD: { prefixValues: [], suffixValues: [''] },
 }
 
 export const classifyWidgetInput = (p: {
@@ -165,7 +178,7 @@ export const classifyWidgetInput = (p: {
    // 2. enum arrays / parsed E_ unions are combo widgets
    if (Array.isArray(p.type) || p.isEnumUnion === true) {
       const tn = typeof p.type === 'string' ? p.type : 'COMBO'
-      return { kind: 'widget', consumes: controlConsumes(o, tn, p.name), strictValues: true, prefixValues: [] }
+      return { kind: 'widget', consumes: controlConsumes(o, tn, p.name), strictValues: true, prefixValues: [], suffixValues: [] }
    }
    if (typeof p.type !== 'string') return { kind: 'slot' }
    // 3. widgetType names the widget for multi-type unions (frontend: widgets.get(widgetType ?? type))
@@ -177,6 +190,7 @@ export const classifyWidgetInput = (p: {
          consumes: controlConsumes(o, widgetTypeName, p.name),
          strictValues: true,
          prefixValues: [],
+         suffixValues: [],
       }
    // 5. options array: dynamic {key, inputs} family, else plain combo
    const options = o?.['options']
@@ -188,7 +202,7 @@ export const classifyWidgetInput = (p: {
          const defaultKey = typeof o?.['default'] === 'string' ? o['default'] : first.key
          return { kind: 'dynamic-combo', options: dynOptions, defaultKey }
       }
-      return { kind: 'widget', consumes: controlConsumes(o, p.type, p.name), strictValues: true, prefixValues: [] }
+      return { kind: 'widget', consumes: controlConsumes(o, p.type, p.name), strictValues: true, prefixValues: [], suffixValues: [] }
    }
    // 6. template WITH nested input = autogrow container; WITH its own required/optional
    // sections = dynamic group; with neither = matchtype slot typing
@@ -201,15 +215,16 @@ export const classifyWidgetInput = (p: {
    // 7. a socketless KEY, true or false: only a backend WidgetInput emits it (true = no socket,
    // IMAGECOMPARE, COLOR; false = a socket too, BOUNDING_BOXES, COLORS); value domain unknown
    if (typeof o?.['socketless'] === 'boolean')
-      return { kind: 'widget', consumes: 1, strictValues: false, prefixValues: [] }
-   // 8. known empty-config frontend widgets (LOAD_3D), the one non-config exception
+      return { kind: 'widget', consumes: 1, strictValues: false, prefixValues: [], suffixValues: [] }
+   // 8. known empty-config frontend widgets (LOAD_3D, AUDIO_RECORD), the one non-config exception
    const emptyConfigEntry = EMPTY_CONFIG_FRONTEND_WIDGETS[widgetTypeName]
    if (emptyConfigEntry != null)
       return {
          kind: 'widget',
-         consumes: emptyConfigEntry.prefixValues.length + 1,
+         consumes: emptyConfigEntry.prefixValues.length + 1 + emptyConfigEntry.suffixValues.length,
          strictValues: false,
          prefixValues: emptyConfigEntry.prefixValues,
+         suffixValues: emptyConfigEntry.suffixValues,
       }
    return { kind: 'slot' }
 }

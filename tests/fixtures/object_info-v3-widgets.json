@@ -867,5 +867,35 @@
   "search_aliases": null,
   "essentials_category": "Basics",
   "has_intermediate_output": false
+ },
+ "RecordAudio": {
+  "input": {
+   "required": {
+    "audio": [
+     "AUDIO_RECORD",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "audio"
+   ]
+  },
+  "output": [
+   "AUDIO"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "AUDIO"
+  ],
+  "name": "RecordAudio",
+  "display_name": "Record Audio",
+  "description": "",
+  "python_module": "comfy_extras.nodes_audio",
+  "category": "audio",
+  "output_node": false
  }
 }

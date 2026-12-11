@@ -284,7 +284,13 @@ export const convertLiteGraphToPrompt = (
          // proves a widget value was written, so consume per the file's era
          if (kind.kind === 'slot' && input?.widgetName != null) {
             const legacyConsumes = howManyWidgetValuesForThisInputType(input.type, field.nameInComfy)
-            kind = { kind: 'widget', consumes: legacyConsumes === 2 ? 2 : 1, strictValues: true, prefixValues: [] }
+            kind = {
+               kind: 'widget',
+               consumes: legacyConsumes === 2 ? 2 : 1,
+               strictValues: true,
+               prefixValues: [],
+               suffixValues: [],
+            }
          }
 
          switch (kind.kind) {
