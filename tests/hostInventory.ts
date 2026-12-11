@@ -126,6 +126,29 @@ export function readHostCaches(root: string): HostNames {
 }
 
 /** the names the local cloud catalog cache and the template corpus carry, when this machine has them */
+/** the lowercase entries of the system dictionary, 3 letters or more; proper nouns are capitalized there, so they stay out. No file: an empty set, the stricter guard */
+export function readDictionaryWords(path = '/usr/share/dict/words'): Set<string> {
+   if (!existsSync(path)) return new Set()
+   const out = new Set<string>()
+   for (const w of readFileSync(path, 'utf8').split('\n')) if (w.length >= 3 && /^[a-z]+$/.test(w)) out.add(w)
+   return out
+}
+
+/** an everyday word (or two joined, `watercolor`) names no private lora */
+export function isWordStem(stem: string, words: ReadonlySet<string>): boolean {
+   if (!/^[a-z]+$/.test(stem)) return false
+   if (words.has(stem)) return true
+   for (let i = 3; i <= stem.length - 3; i++) if (words.has(stem.slice(0, i)) && words.has(stem.slice(i))) return true
+   return false
+}
+
+/** the host loras named after an everyday word: public by nature, neither their stem nor their file name counts */
+export function wordNamedLoras(host: HostNames, words: ReadonlySet<string>): Set<string> {
+   const out = new Set<string>()
+   for (const name of host.loras) if (isWordStem(name.replace(EXT_AT_END, ''), words)) out.add(name)
+   return out
+}
+
 export function readLocalPublicNames(root: string): Set<string> {
    const out = new Set<string>()
    for (const id of PUBLIC_HOST_IDS) {

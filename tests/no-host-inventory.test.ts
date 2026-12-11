@@ -10,9 +10,12 @@ import {
    MAX_HOST_MODEL_NAMES,
    MAX_UNKNOWN_MODEL_NAMES,
    modelNamesInText,
+   isWordStem,
+   readDictionaryWords,
    readHostCaches,
    readLocalPublicNames,
    trackedPublicNames,
+   wordNamedLoras,
    type HostNames,
 } from 'tests/hostInventory.ts'
 import { packedFiles, readTexts, REPO_ROOT, shippedTexts, type ShippedText } from 'tests/shippedFiles.ts'
@@ -170,6 +173,38 @@ describe('the guard PASSES the legitimate lookalikes', () => {
       expect(found.wide).toContain(`zq my private look.${'safetensors'}`)
       expect([...found.tokens].sort()).toEqual([`look.${'safetensors'}`, `zq-a.${'safetensors'}`])
    })
+
+   it('a lora named after an everyday word, or two joined, by its stem and its file name', () => {
+      const words = new Set(['ink', 'wash', 'lighthouse'])
+      expect(isWordStem('lighthouse', words)).toBe(true)
+      expect(isWordStem('inkwash', words)).toBe(true)
+      const host = syntheticHost()
+      for (const stem of ['lighthouse', 'inkwash']) host.loras.add(`${stem}.${'safetensors'}`)
+      host.models.add(`lighthouse.${'safetensors'}`)
+      host.models.add(`inkwash.${'safetensors'}`)
+      const pub = new Set([PUBLIC_CKPT, ...wordNamedLoras(host, words)])
+      const text = `a lighthouse in ink wash, inkwash style; load lighthouse.${'safetensors'}`
+      expect(hostNameFindings([doc('agent/notes.md', text)], host, pub)).toEqual([])
+   })
+})
+
+describe('the word exemption keeps what is not a word', () => {
+   const words = new Set(['ink', 'wash', 'marie'])
+   it('a name with a digit, a separator or a capital, a stem no word or pair of words makes', () => {
+      for (const stem of ['inkwash2', 'ink-wash', 'InkWash', 'zqmarielle', 'inkzq']) expect(isWordStem(stem, words)).toBe(false)
+   })
+
+   it('such a lora still fails by its stem in a prompt', () => {
+      const host = syntheticHost()
+      host.loras.add(`zqmarielle.${'safetensors'}`)
+      host.models.add(`zqmarielle.${'safetensors'}`)
+      const pub = new Set([PUBLIC_CKPT, ...wordNamedLoras(host, words)])
+      expect(hostNameFindings([doc('agent/notes.md', '<lora:zqmarielle:0.8>')], host, pub)).toHaveLength(1)
+   })
+
+   it('no dictionary on the machine: no word exemption', () => {
+      expect(readDictionaryWords('/nonexistent/words').size).toBe(0)
+   })
 })
 
 function syntheticHostCombo(): unknown {
@@ -200,9 +235,11 @@ describe('everything git tracks and npm packs, as it stands', () => {
       `no file carries the names of a private host (${realHost.hostIds.length} host caches here)`,
       () => {
          const texts = shippedTexts()
-         const findings = hostNameFindings(texts, realHost, trackedPublicNames(texts).basenames, () =>
-            readLocalPublicNames(REPO_ROOT),
-         )
+         const publicNames = new Set([
+            ...trackedPublicNames(texts).basenames,
+            ...wordNamedLoras(realHost, readDictionaryWords()),
+         ])
+         const findings = hostNameFindings(texts, realHost, publicNames, () => readLocalPublicNames(REPO_ROOT))
          expect(formatFindings(findings)).toBe('')
       },
    )
