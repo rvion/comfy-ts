@@ -30,7 +30,7 @@
    const row = (key, value) => `  ${k(key)}${value == null ? '' : `: ${value}`}`
    const HOSTS = [
       { what: 'your GPU', rows: [row('id', s('my-gpu'))] },
-      { what: 'a box on your network', rows: [row('id', s('tower')), row('url', s('http://192.168.1.5:8188'))] },
+      { what: 'a box on your network', rows: [row('id', s('tower')), row('url', s('http://192.168.0.20:8188'))] },
       { what: 'Comfy Cloud', rows: [row('id', s('cloud')), row('url', s('https://cloud.comfy.org')), row('apiKey')] },
       { what: 'any provider', rows: [row('id', s('runpod')), row('url', s('https://pod-8188.proxy.runpod.net'))] },
    ]

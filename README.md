@@ -422,7 +422,7 @@ comfy.host({ id: 'my-gpu' })
 comfy.host({ id: 'local', host: '127.0.0.1', port: 8188 })
 
 // another machine on your network
-comfy.host({ id: 'gpu-tower', host: '192.168.1.5', port: 8188 })
+comfy.host({ id: 'gpu-tower', host: '192.168.0.20', port: 8188 })
 
 // official Comfy Cloud: same everything, plus an api key
 comfy.host({ id: 'comfy-cloud', url: 'https://cloud.comfy.org', apiKey: process.env.COMFY_CLOUD_API_KEY })

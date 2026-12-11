@@ -38,10 +38,10 @@ function saveHostFile(root: string, id: string, body: string): string {
 describe('host({ id }) reads the saved address', () => {
    test('the url in host.json becomes the host base', () => {
       const root = freshRoot()
-      saveHostFile(root, 'gpu-box', JSON.stringify({ url: 'http://192.168.1.5:8188/comfy' }))
+      saveHostFile(root, 'gpu-box', JSON.stringify({ url: 'http://192.168.0.20:8188/comfy' }))
       const host = ComfyTS.create({ rootPath: root }).host({ id: 'gpu-box' })
-      expect(host.base).toEqual({ scheme: 'http', host: '192.168.1.5', port: 8188, basePath: '/comfy' })
-      expect(host.getServerHostHTTP()).toBe('http://192.168.1.5:8188/comfy')
+      expect(host.base).toEqual({ scheme: 'http', host: '192.168.0.20', port: 8188, basePath: '/comfy' })
+      expect(host.getServerHostHTTP()).toBe('http://192.168.0.20:8188/comfy')
    })
 
    test('no host.json: the import stays safe, and the first use throws the gen command and the path', async () => {

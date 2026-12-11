@@ -54,7 +54,7 @@ export type ComfyHostData = {
    id: string
 
    /** full base url as pasted from a provider (https://cloud.comfy.org,
-    * https://xxx.modal.run, http://192.168.1.5:8188/comfy).
+    * https://xxx.modal.run, http://192.168.0.20:8188/comfy).
     * Exactly ONE of url OR the legacy host+port (+https?) spelling. */
    url?: string
    host?: string

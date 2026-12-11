@@ -349,7 +349,7 @@ describe('lora preview bytes', () => {
    }
 
    test('a webp served as application/octet-stream is a preview: its bytes say image', async () => {
-      // why we think it is actually a bug, and not just meaning spec should change: lora-manager on a Windows box serves every .webp preview as application/octet-stream (measured: 47 of 391 previews on the wm host), the bytes are a valid RIFF/WEBP image, and the panel showed « no preview » for each
+      // why we think it is actually a bug, and not just meaning spec should change: lora-manager on a Windows box serves every .webp preview as application/octet-stream (measured: 47 of 391 previews on a Windows host), the bytes are a valid RIFF/WEBP image, and the panel showed « no preview » for each
       const host = previewHost('lm-webp')
       expect(await fetchLoraPreviewBytes(host, '/api/lm/previews?path=a.webp')).toEqual(webp)
    })

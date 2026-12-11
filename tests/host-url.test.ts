@@ -8,8 +8,8 @@ describe('parseHostBase — url-first form', () => {
    })
 
    test('http url with explicit port and base path', () => {
-      const q = parseHostBase({ id: 'lan', url: 'http://192.168.1.5:8188/comfy' })
-      expect(q).toEqual({ scheme: 'http', host: '192.168.1.5', port: 8188, basePath: '/comfy' })
+      const q = parseHostBase({ id: 'lan', url: 'http://192.168.0.20:8188/comfy' })
+      expect(q).toEqual({ scheme: 'http', host: '192.168.0.20', port: 8188, basePath: '/comfy' })
    })
 
    test('trailing slash is normalized away', () => {
@@ -68,9 +68,9 @@ describe('renderHttpBase / renderWsUrl', () => {
    })
 
    test('non-default port and basePath are kept', () => {
-      const q = parseHostBase({ id: 'lan', url: 'http://192.168.1.5:8188/comfy' })
-      expect(renderHttpBase(q)).toBe('http://192.168.1.5:8188/comfy')
-      expect(renderWsUrl(q)).toBe('ws://192.168.1.5:8188/comfy/ws')
+      const q = parseHostBase({ id: 'lan', url: 'http://192.168.0.20:8188/comfy' })
+      expect(renderHttpBase(q)).toBe('http://192.168.0.20:8188/comfy')
+      expect(renderWsUrl(q)).toBe('ws://192.168.0.20:8188/comfy/ws')
    })
 
    test('legacy spelling round-trips like today', () => {
