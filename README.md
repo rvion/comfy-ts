@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/rvion/comfy-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/rvion/comfy-ts/actions/workflows/ci.yml) [![npm version](https://img.shields.io/npm/v/comfy-ts.svg)](https://www.npmjs.com/package/comfy-ts) [![npm downloads](https://img.shields.io/npm/dm/comfy-ts.svg)](https://www.npmjs.com/package/comfy-ts) [![GitHub release](https://img.shields.io/github/v/release/rvion/comfy-ts)](https://github.com/rvion/comfy-ts/releases) [![types](https://img.shields.io/npm/types/comfy-ts)](https://www.npmjs.com/package/comfy-ts) [![license](https://img.shields.io/npm/l/comfy-ts.svg)](https://github.com/rvion/comfy-ts/blob/main/LICENSE) [![sponsor](https://img.shields.io/github/sponsors/rvion?label=sponsor&logo=githubsponsors)](https://github.com/sponsors/rvion) [![discord](https://img.shields.io/discord/1087008112969531513?label=discord&logo=discord&logoColor=white)](https://discord.gg/GfAN6hF2ad)
 
-Write ComfyUI workflows in TypeScript, then run them from code, one command, a terminal, a browser or an agent. Types come from your own ComfyUI: every node and model it has autocompletes, and a wrong graph is a compile error. Run on your GPU, another machine or Comfy Cloud, and get the images, audio and video back in your code or as files. 73 ready workflows cover 43 model families, from SDXL to Wan video and ACE-Step songs.
+Write ComfyUI workflows in TypeScript, then run them from code, one command, a terminal, a browser or an agent. Types come from your own ComfyUI: every node and model it has autocompletes, and a wrong graph is a compile error. Run on your GPU, another machine or Comfy Cloud, and get the images, audio and video back in your code or as files. 86 ready workflows cover 50 model families, from SDXL to Wan video and ACE-Step songs.
 
 💬 Questions, help, or something you made with it: come say hi on [the Discord](https://discord.gg/GfAN6hF2ad).
 
@@ -17,7 +17,7 @@ Write ComfyUI workflows in TypeScript, then run them from code, one command, a t
 | get the same workflows as a form in a browser, a phone included, with an LLM prompt refiner | [the web panel](#-the-web-panel) |
 | generate from the command line, or let an AI agent generate for you | [the CLI](#%EF%B8%8F-the-cli), [for AI agents](#-for-ai-agents) |
 | call your workflows over HTTP from a frontend, curl or n8n | [serve](#-serve-drafts-as-an-http-api) |
-| run on Comfy Cloud or a rented GPU, with ready workflows for 43 model families | [hosts](#-hosts-local-lan-comfy-cloud-any-provider), [the model zoo](#the-model-zoo-73-cloud-workflows-43-model-families) |
+| run on Comfy Cloud or a rented GPU, with ready workflows for 50 model families | [hosts](#-hosts-local-lan-comfy-cloud-any-provider), [the model zoo](#the-model-zoo-86-cloud-workflows-50-model-families) |
 | find and install the custom nodes and models a workflow needs, with typed names | [ComfyUI-Manager](#-custom-nodes-and-models-comfyui-manager) |
 | keep client images off the server disk | [ephemeral outputs](#%EF%B8%8F-ephemeral-outputs-leave-no-traces) |
 | move a graph between your code and the ComfyUI canvas, `api.json` and `workflow.json` | [JSON both ways](#-json-both-ways) |
@@ -432,7 +432,7 @@ comfy.host({ id: 'runpod', url: 'https://xxxx-8188.proxy.runpod.net' })
 comfy.host({ id: 'modal', url: 'https://you--comfy.modal.run', headers: { 'Modal-Key': '…', 'Modal-Secret': '…' } })
 ```
 
-[Comfy Cloud](https://cloud.comfy.org) is first-class: the key rides `X-API-Key` on every request and on the websocket, outputs download through the signed-url redirect, live latent previews stream into the TUI, and the whole cloud catalog ships as a committed, browsable SDK ([`examples/comfy-cloud/sdk.d.ts`](examples/comfy-cloud/sdk.d.ts)) with a [model zoo of 73 ready workflows](#the-model-zoo-73-cloud-workflows-43-model-families) built against it. Cloud runs bill your own Comfy Cloud account.
+[Comfy Cloud](https://cloud.comfy.org) is first-class: the key rides `X-API-Key` on every request and on the websocket, outputs download through the signed-url redirect, live latent previews stream into the TUI, and the whole cloud catalog ships as a committed, browsable SDK ([`examples/comfy-cloud/sdk.d.ts`](examples/comfy-cloud/sdk.d.ts)) with a [model zoo of 86 ready workflows](#the-model-zoo-86-cloud-workflows-50-model-families) built against it. Cloud runs bill your own Comfy Cloud account.
 
 Reaching a Comfy that runs on another one of your machines:
 
@@ -542,16 +542,16 @@ Start with the didactic sequence in [`examples/rvion/`](examples/rvion/). These 
 | [`15-tts-voice-clone`](examples/rvion/15-tts-voice-clone.cflow.ts)                             | text to speech in a cloned voice (TTS-Audio-Suite pack): five engines, a language, `execution.audios` |
 | [`16-tts-voice-design`](examples/rvion/16-tts-voice-design.cflow.ts)                           | a new voice from a written description: the clip and its line are what example 15 takes |
 
-### The model zoo: 73 cloud workflows, 43 model families
+### The model zoo: 86 cloud workflows, 50 model families
 
 [`examples/comfy-cloud/`](examples/comfy-cloud/) holds one runnable example per family × mode (`<family>-<mode>.cflow.ts`), each transcribed from the official ComfyUI template of that model, typechecked against the committed cloud catalog, and runnable on [Comfy Cloud](https://cloud.comfy.org) with one env var (`COMFY_CLOUD_API_KEY`). Image, video and audio. `(+ name)` marks a variant file of the same family (`flux2-t2i-dev.cflow.ts`):
 
 | mode                | families                                                                                                                             |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **t2i** text→image  | sd15 (= example 05), sdxl, sd35, flux1 (+ krea), flux2 (+ dev), qwen-image (+ 2512), z-image (+ base), chroma, hidream, hidream-o1, omnigen2, kandinsky5, capybara, krea2, lens, ernie (+ base), longcat, ovis, pixeldit, anima (+ base), newbie, ideogram4, boogu, mage-flow (+ turbo), minimax-h3, netayume |
-| **i2i** image edit  | flux1, flux2 (+ dev), qwen-image (+ 2509), hidream, hidream-o1, omnigen2, capybara, longcat, boogu, firered, chronoedit, krea2 (style reference), mage-flow (+ turbo) |
-| **t2v** text→video  | wan21, wan22, wan22-5b, ltxv, ltx2, ltx23, ltx25 (with sound), hunyuan-video, kandinsky5                                              |
-| **i2v** image→video | wan21, wan22, ltxv, ltx2, ltx23, ltx25 (with sound), hunyuan-video, kandinsky5, capybara, svd                                         |
+| **t2i** text→image  | sd15 (= example 05), sdxl, sd35, flux1 (+ krea), flux2 (+ dev), qwen-image (+ 2512), z-image (+ base), chroma, hidream, hidream-o1, omnigen2, kandinsky5, capybara, krea2, lens, ernie (+ base), longcat, ovis, pixeldit, anima (+ base), newbie, ideogram4, boogu, mage-flow (+ turbo), minimax-h3, minimax-h3-image, netayume, ming, moss, qwen-image-21 |
+| **i2i** image edit  | flux1, flux2 (+ dev), qwen-image (+ 2509), hidream, hidream-o1, omnigen2, capybara, longcat, boogu, firered, chronoedit, krea2 (style reference), mage-flow (+ turbo), fibo2, joyai, ming, minimax-h3-image, moss, qwen-image-21 |
+| **t2v** text→video  | wan21, wan22, wan22-5b, ltxv, ltx2, ltx23, ltx25 (with sound), hunyuan-video, kandinsky5, minimax-h3 (with sound), pika-h3 (with sound) |
+| **i2v** image→video | wan21, wan22, ltxv, ltx2, ltx23, ltx25 (with sound), hunyuan-video, kandinsky5, capybara, svd, minimax-h3 (with sound) |
 | **t2a** text→audio  | ace-step (song), ace-step15 (song), minimax-music3 (song), stable-audio (sfx/music), stable-audio3 (sfx/music), chatterbox (tts)       |
 
 Every zoo file imports offline and headless (no key, no cache needed: CI proves it), builds a validated graph, and doubles as a TUI app with typed knobs: prompt, seed, steps, size, input image, …
