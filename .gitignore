@@ -57,24 +57,25 @@ __pycache__/
 !.shipkit/comfy/
 !.shipkit/repros/
 !.shipkit/releases/
+.shipkit/plans/**/*.png
+.shipkit/plans/**/*.webp
+.shipkit/plans/**/*.jpg
+.shipkit/plans/**/*.jpeg
+.shipkit/plans/**/*.gif
+.shipkit/plans/**/*.mp4
+.shipkit/plans/**/*.mov
+.shipkit/plans/**/*.cpuprofile
+.shipkit/plans/**/*.heapsnapshot
 .shipkit/social/drafts/**/*-trailer.mp4
 .shipkit/assets/out/
 .shipkit/voice/takes/
 .shipkit/private/
 .shipkit/tmp/
 .shipkit/reviews/
-tmp/
 CLAUDE.local.md
 .*.tmp-*
 .comfy-ts/*
 *.loras.local.txt
-# shipkit writes these on every run — ignored AND untracked (untrack-generated.ts)
-/STATUS.md
-/STATUS.md.lock
-/.STATUS.md.tmp-*
-/STATUS.full.md
-/STATUS.full.md.lock
-/.STATUS.full.md.tmp-*
 # <<< shipkit gitignore policy
 
 # drafts are hand-tuned prompts and values (some of them explicit): private to this machine,
